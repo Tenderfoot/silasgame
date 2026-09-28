@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/pip.tscn" id="1_pip"]
+[ext_resource type="PackedScene" path="res://world/sky_and_sun.tscn" id="2_sky"]
+[ext_resource type="PackedScene" path="res://world/jump_course.tscn" id="3_course"]
+[ext_resource type="PackedScene" path="res://world/kart_track.tscn" id="4_track"]
+[ext_resource type="Shader" path="res://common/greybox.gdshader" id="5_greybox"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grass"]
+render_priority = 0
+shader = ExtResource("5_greybox")
+shader_parameter/base_color = Color(0.45, 0.72, 0.4, 1)
+shader_parameter/line_color = Color(0.33, 0.56, 0.3, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[node name="Playground" type="Node3D"]
+
+[node name="SkyAndSun" parent="." instance=ExtResource("2_sky")]
+
+[node name="Pip" parent="." instance=ExtResource("1_pip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 8)
+
+[node name="JumpCourse" parent="." instance=ExtResource("3_course")]
+
+[node name="Connector" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, -0.5, 0)
+use_collision = true
+size = Vector3(10, 1, 60)
+material = SubResource("ShaderMaterial_grass")
+
+[node name="KartTrack" parent="." instance=ExtResource("4_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 0, 0)

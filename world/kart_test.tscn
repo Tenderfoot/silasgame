@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://kart/kart.tscn" id="1_kart"]
+[ext_resource type="PackedScene" path="res://world/sky_and_sun.tscn" id="2_sky"]
+[ext_resource type="PackedScene" path="res://world/kart_track.tscn" id="3_track"]
+
+[node name="KartTest" type="Node3D"]
+
+[node name="SkyAndSun" parent="." instance=ExtResource("2_sky")]
+
+[node name="Kart" parent="." instance=ExtResource("1_kart")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 40, 0, 34)
+
+[node name="KartTrack" parent="." instance=ExtResource("3_track")]

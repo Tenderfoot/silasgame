@@ -1,0 +1,97 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fur"]
+albedo_color = Color(0.55, 0.57, 0.62, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.13, 0.13, 0.16, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_light"]
+albedo_color = Color(0.95, 0.93, 0.88, 1)
+roughness = 0.9
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.35
+height = 1.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_mask"]
+size = Vector3(0.52, 0.13, 0.12)
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_muzzle"]
+radius = 0.14
+height = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_nose"]
+radius = 0.06
+height = 0.12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ear"]
+top_radius = 0.0
+bottom_radius = 0.1
+height = 0.22
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tail"]
+radius = 0.1
+height = 0.6
+
+[node name="PipModel" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+layers = 2
+mesh = SubResource("CapsuleMesh_body")
+material_override = SubResource("StandardMaterial3D_fur")
+
+[node name="Mask" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -0.28)
+layers = 2
+mesh = SubResource("BoxMesh_mask")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.97, -0.34)
+layers = 2
+mesh = SubResource("SphereMesh_eye")
+material_override = SubResource("StandardMaterial3D_light")
+
+[node name="EyeRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.97, -0.34)
+layers = 2
+mesh = SubResource("SphereMesh_eye")
+material_override = SubResource("StandardMaterial3D_light")
+
+[node name="Muzzle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.26)
+layers = 2
+mesh = SubResource("SphereMesh_muzzle")
+material_override = SubResource("StandardMaterial3D_light")
+
+[node name="Nose" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, -0.4)
+layers = 2
+mesh = SubResource("SphereMesh_nose")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="EarLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 1.24, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_ear")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="EarRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 1.24, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_ear")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="Tail" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.643, -0.766, 0, 0.766, 0.643, 0, 0.45, 0.45)
+layers = 2
+mesh = SubResource("CapsuleMesh_tail")
+material_override = SubResource("StandardMaterial3D_dark")

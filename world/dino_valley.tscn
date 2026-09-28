@@ -1,0 +1,446 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://common/greybox.gdshader" id="greybox"]
+[ext_resource type="PackedScene" path="res://collectibles/ball.tscn" id="ball"]
+[ext_resource type="Script" path="res://collectibles/ball_group.gd" id="ball_group"]
+[ext_resource type="PackedScene" path="res://world/props/tree.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://world/props/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://world/props/cage.tscn" id="cage"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_eye"]
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_volcano"]
+albedo_color = Color(0.45, 0.33, 0.3, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_lava"]
+shading_mode = 0
+albedo_color = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_volcano"]
+top_radius = 9.0
+bottom_radius = 55.0
+height = 45.0
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_lava"]
+top_radius = 7.5
+bottom_radius = 7.5
+height = 0.5
+radial_segments = 24
+
+[sub_resource type="ShaderMaterial" id="Mat_grass"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.55, 0.7, 0.35, 1)
+shader_parameter/line_color = Color(0.45, 0.6, 0.28, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_road"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.8, 0.68, 0.48, 1)
+shader_parameter/line_color = Color(0.7, 0.58, 0.4, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_rock"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.62, 0.48, 0.38, 1)
+shader_parameter/line_color = Color(0.52, 0.4, 0.31, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_bone"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.95, 0.93, 0.85, 1)
+shader_parameter/line_color = Color(0.85, 0.83, 0.75, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_dino"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.35, 0.68, 0.62, 1)
+shader_parameter/line_color = Color(0.27, 0.56, 0.5, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_nest"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.6, 0.45, 0.3, 1)
+shader_parameter/line_color = Color(0.5, 0.36, 0.22, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_egg"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.96, 0.93, 0.82, 1)
+shader_parameter/line_color = Color(0.85, 0.8, 0.65, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_mesa"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.85, 0.55, 0.35, 1)
+shader_parameter/line_color = Color(0.72, 0.44, 0.26, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_ramp"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.95, 0.85, 0.35, 1)
+shader_parameter/line_color = Color(0.78, 0.68, 0.2, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[node name="DinoValley" type="Node3D"]
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -121)
+use_collision = true
+size = Vector3(84, 1, 162)
+material = SubResource("Mat_grass")
+
+[node name="Road" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -71)
+size = Vector3(6, 0.04, 60)
+material = SubResource("Mat_road")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="West" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 4, -121)
+use_collision = true
+size = Vector3(2, 8, 162)
+material = SubResource("Mat_rock")
+
+[node name="East" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 4, -121)
+use_collision = true
+size = Vector3(2, 8, 162)
+material = SubResource("Mat_rock")
+
+[node name="North" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -201)
+use_collision = true
+size = Vector3(84, 8, 2)
+material = SubResource("Mat_rock")
+
+[node name="Volcano" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.5, -265)
+mesh = SubResource("Mesh_volcano")
+material_override = SubResource("Mat_volcano")
+
+[node name="Lava" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45, -265)
+mesh = SubResource("Mesh_lava")
+material_override = SubResource("Mat_lava")
+
+[node name="RibArches" type="Node3D" parent="."]
+
+[node name="Arch75" type="CSGTorus3D" parent="RibArches"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -75)
+use_collision = true
+inner_radius = 4.5
+outer_radius = 5.5
+sides = 20
+ring_sides = 8
+material = SubResource("Mat_bone")
+
+[node name="Arch82" type="CSGTorus3D" parent="RibArches"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -82)
+use_collision = true
+inner_radius = 4.5
+outer_radius = 5.5
+sides = 20
+ring_sides = 8
+material = SubResource("Mat_bone")
+
+[node name="Arch89" type="CSGTorus3D" parent="RibArches"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -89)
+use_collision = true
+inner_radius = 4.5
+outer_radius = 5.5
+sides = 20
+ring_sides = 8
+material = SubResource("Mat_bone")
+
+[node name="Arch96" type="CSGTorus3D" parent="RibArches"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -96)
+use_collision = true
+inner_radius = 4.5
+outer_radius = 5.5
+sides = 20
+ring_sides = 8
+material = SubResource("Mat_bone")
+
+[node name="Brachiosaurus" type="Node3D" parent="."]
+
+[node name="Body" type="CSGBox3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 8, -120)
+use_collision = true
+size = Vector3(6, 4, 12)
+material = SubResource("Mat_dino")
+
+[node name="Leg-24_-124" type="CSGCylinder3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3, -124)
+use_collision = true
+radius = 1
+height = 6
+sides = 16
+material = SubResource("Mat_dino")
+
+[node name="Leg-20_-124" type="CSGCylinder3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3, -124)
+use_collision = true
+radius = 1
+height = 6
+sides = 16
+material = SubResource("Mat_dino")
+
+[node name="Leg-24_-116" type="CSGCylinder3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3, -116)
+use_collision = true
+radius = 1
+height = 6
+sides = 16
+material = SubResource("Mat_dino")
+
+[node name="Leg-20_-116" type="CSGCylinder3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3, -116)
+use_collision = true
+radius = 1
+height = 6
+sides = 16
+material = SubResource("Mat_dino")
+
+[node name="Tail" type="CSGBox3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 0.9272, 0.3746, 0, -0.3746, 0.9272, -22, 4.72, -138.27)
+use_collision = true
+size = Vector3(3, 0.6, 26.7)
+material = SubResource("Mat_dino")
+
+[node name="Neck" type="CSGBox3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 0.8192, 0.5736, 0, -0.5736, 0.8192, -22, 13.255, -108.83)
+use_collision = true
+size = Vector3(2.4, 0.6, 12.2)
+material = SubResource("Mat_dino")
+
+[node name="Head" type="CSGBox3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 16, -102)
+use_collision = true
+size = Vector3(3, 2, 4)
+material = SubResource("Mat_dino")
+
+[node name="Eye23.55" type="CSGSphere3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.55, 16.4, -101)
+radius = 0.3
+material = SubResource("Mat_eye")
+
+[node name="Eye20.45" type="CSGSphere3D" parent="Brachiosaurus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.45, 16.4, -101)
+radius = 0.3
+material = SubResource("Mat_eye")
+
+[node name="Nest" type="Node3D" parent="."]
+
+[node name="Rim" type="CSGTorus3D" parent="Nest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -78)
+use_collision = true
+inner_radius = 5.0
+outer_radius = 6.5
+sides = 20
+ring_sides = 8
+material = SubResource("Mat_nest")
+
+[node name="Egg1" type="CSGSphere3D" parent="Nest"]
+transform = Transform3D(1, 0, 0, 0, 1.35, 0, 0, 0, 1, 26.2, 1.9, -78)
+use_collision = true
+radius = 1.4
+radial_segments = 16
+rings = 10
+material = SubResource("Mat_egg")
+
+[node name="Egg2" type="CSGSphere3D" parent="Nest"]
+transform = Transform3D(1, 0, 0, 0, 1.35, 0, 0, 0, 1, 22.9, 1.9, -76.1)
+use_collision = true
+radius = 1.4
+radial_segments = 16
+rings = 10
+material = SubResource("Mat_egg")
+
+[node name="Egg3" type="CSGSphere3D" parent="Nest"]
+transform = Transform3D(1, 0, 0, 0, 1.35, 0, 0, 0, 1, 22.9, 1.9, -79.9)
+use_collision = true
+radius = 1.4
+radial_segments = 16
+rings = 10
+material = SubResource("Mat_egg")
+
+[node name="KartJump" type="Node3D" parent="."]
+
+[node name="Ramp" type="CSGBox3D" parent="KartJump"]
+transform = Transform3D(1, 0, 0, 0, 0.9659, -0.2588, 0, 0.2588, 0.9659, 22, 2.4055, -143.16)
+use_collision = true
+size = Vector3(6, 0.5, 20.5)
+material = SubResource("Mat_ramp")
+
+[node name="RampSupport" type="CSGBox3D" parent="KartJump"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.45, -153.6)
+use_collision = true
+size = Vector3(6, 4.9, 1)
+material = SubResource("Mat_ramp")
+
+[node name="Mesa" type="CSGBox3D" parent="KartJump"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.3, -170)
+use_collision = true
+size = Vector3(14, 4.6, 14)
+material = SubResource("Mat_mesa")
+
+[node name="PressurePlate" parent="." instance=ExtResource("plate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -175)
+
+[node name="Cage" parent="." instance=ExtResource("cage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -190)
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree1" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -60)
+
+[node name="Tree2" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -60)
+
+[node name="Tree3" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, -86)
+
+[node name="Tree4" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, -92)
+
+[node name="Tree5" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -135)
+
+[node name="Tree6" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -160)
+
+[node name="Tree7" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, -195)
+
+[node name="Tree8" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, -196)
+
+[node name="Tree9" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -190)
+
+[node name="Balls" type="Node3D" parent="."]
+
+[node name="Road" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -46)
+script = ExtResource("ball_group")
+count = 8
+spacing = 3
+rise = 0
+arc_height = 0
+
+[node name="ThroughTheArches" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -72)
+script = ExtResource("ball_group")
+count = 10
+spacing = 3
+rise = 0
+arc_height = 0
+colors = 2
+[node name="UpTheTail" type="Node3D" parent="Balls"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -22, 2.3, -148)
+script = ExtResource("ball_group")
+count = 7
+spacing = 3
+rise = 7.27
+arc_height = 0
+
+[node name="AlongTheBack" type="Node3D" parent="Balls"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -22, 11.2, -124)
+script = ExtResource("ball_group")
+count = 4
+spacing = 2.8
+rise = 0
+arc_height = 0
+
+[node name="UpTheNeck" type="Node3D" parent="Balls"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -22, 12.25, -112.5)
+script = ExtResource("ball_group")
+count = 4
+spacing = 2.5
+rise = 5.25
+arc_height = 0
+
+[node name="OverTheGap" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6.5, -154)
+script = ExtResource("ball_group")
+count = 4
+spacing = 2.8
+rise = 0
+arc_height = 0.6
+
+[node name="ToThePlate" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.2, -158)
+script = ExtResource("ball_group")
+count = 5
+spacing = 3
+rise = 0
+arc_height = 0
+colors = 1
+[node name="InTheNest" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.2, -78)
+script = ExtResource("ball_group")
+shape = 1
+count = 8
+radius = 4.0
+
+[node name="OnTheMesa" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 5.8, -170)
+script = ExtResource("ball_group")
+shape = 1
+count = 8
+radius = 4.0
+
+[node name="TreeWest" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.2, -60)
+script = ExtResource("ball_group")
+shape = 1
+count = 5
+radius = 2.5
+
+[node name="TreeEast" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.2, -60)
+script = ExtResource("ball_group")
+shape = 1
+count = 5
+radius = 2.5
+
+[node name="DinoHeadRainbow" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 18.3, -102)
+kind = 2
+
+[node name="NestRainbow" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.4, -78)
+kind = 2
+
+[node name="MesaRainbow" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6.2, -170)
+kind = 2
+
+[node name="CageRainbow" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.4, -190)
+kind = 2
+
+[connection signal="pressed" from="PressurePlate" to="Cage" method="open"]

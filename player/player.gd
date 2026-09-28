@@ -39,7 +39,6 @@ extends CharacterBody3D
 @onready var _camera_rig: PlayerCamera = $CameraRig
 @onready var _shadow_ray: RayCast3D = $ShadowRay
 @onready var _blob_shadow: Decal = $BlobShadow
-@onready var _fade_rect: ColorRect = $Fader/FadeRect
 
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
@@ -55,6 +54,55 @@ var _spin_tween: Tween
 
 func _ready() -> void:
 	_safe_position = global_position
+
+
+## Turn Pip's on-foot body on or off (off while he's driving).
+func set_active(active: bool) -> void:
+	visible = active
+	process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	# Left-behind body mustn't pick up balls or trigger gates while Pip is driving.
+	$CollisionShape3D.set_deferred("disabled", not active)
+
+
+## Put Pip at `at` facing `yaw` and send him flying with `launch_velocity` (e.g. hopping out of the kart).
+func place_and_launch(at: Vector3, launch_velocity: Vector3, yaw: float) -> void:
+	global_position = at
+	velocity = launch_velocity
+	_model.rotation.y = yaw
+	_coyote_timer = 0.0
+	_jump_buffer_timer = 0.0
+	_air_jumps_used = 0
+	_is_jumping = false
+	_was_on_floor = false
+	reset_physics_interpolation()
+	_camera_rig.look_along(yaw)
+	_squash(Vector3(0.8, 1.25, 0.8))
+
+
+## Which way Pip is facing, in radians around the Y axis (0 = facing -Z).
+func get_facing_yaw() -> float:
+	return _model.global_rotation.y
+
+
+func get_safe_position() -> Vector3:
+	return _safe_position
+
+
+func is_respawning() -> bool:
+	return _respawning
+
+
+func get_camera() -> Camera3D:
+	return _camera_rig.get_camera()
+
+
+## A quick side-to-side wobble to say "can't do that here".
+func wobble() -> void:
+	if _spin_tween:
+		_spin_tween.kill()
+	_spin_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	for angle: float in [0.3, -0.3, 0.15, 0.0]:
+		_spin_tween.tween_property(_visual, "rotation:z", angle, 0.06)
 
 
 func _physics_process(delta: float) -> void:
@@ -185,12 +233,8 @@ func _update_shadow() -> void:
 
 func _respawn() -> void:
 	_respawning = true
-	var tween := create_tween()
-	tween.tween_property(_fade_rect, "color:a", 1.0, 0.25)
-	tween.tween_callback(_teleport_to_safe_position)
-	tween.tween_interval(0.1)
-	tween.tween_property(_fade_rect, "color:a", 0.0, 0.3)
-	tween.tween_callback(func() -> void: _respawning = false)
+	await ScreenFader.fade_through(_teleport_to_safe_position)
+	_respawning = false
 
 
 func _teleport_to_safe_position() -> void:

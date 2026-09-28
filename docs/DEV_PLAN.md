@@ -64,29 +64,35 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 **Done when:** running and jumping around the test level feels good.
 
 ### Milestone 2: Kart
-- [ ] Sphere-kart controller: accelerate, brake/reverse, steer
-- [ ] Visual kart follows the sphere, tilting and leaning to fake suspension
-- [ ] Drift with a mini-turbo boost
-- [ ] Chase camera with a speed-based FOV
-- [ ] Auto-reset when flipped or out of bounds
-- [ ] Optional auto-accelerate assist
+- [x] Sphere-kart controller: accelerate, brake/reverse, steer
+- [x] Visual kart follows the sphere, tilting and leaning to fake suspension
+- [x] Drift with a mini-turbo boost
+- [x] Chase camera with a speed-based FOV
+- [x] Auto-reset when out of bounds, plus a manual reset button
+- [x] Optional auto-accelerate assist
+- [x] Greybox kart test track (loop, corners, ramps, bumps, pillars, open infield)
+- [x] Playtest with the controller and tune the handling
 
 **Done when:** driving around a test area is fun on its own.
 
 ### Milestone 3: Hop in and out
-- [ ] Summon the kart anywhere with one button
-- [ ] Fast hop-in and hop-out (about 0.3 seconds or less)
-- [ ] Switch cameras and controls between on-foot and kart modes
-- [ ] Handle edge cases: summoning in tight spaces, on slopes, or mid-air
+- [x] Summon the kart anywhere with one button (X / E): hops into it if nearby, poofs it in if not
+- [x] Fast hop-in and hop-out (0.25 s hop in; instant hop out with a launch)
+- [x] Switch cameras and controls between on-foot and kart modes (0.3 s camera blend)
+- [x] Handle edge cases: summoning in tight spaces, on slopes, or mid-air
+- [x] Playground scene joining the jump course and kart track (new main scene)
+- [x] Playtest with the controller and tune
 
 **Done when:** you can switch between walking and driving smoothly and repeatedly.
 
-### Milestone 4: Hub and first zone
-- [ ] Greybox hub area with a path to the first zone
-- [ ] First zone with kart roads, platforming spots, and ramps
-- [ ] Collectibles (coins or stars) and a counter on the HUD
-- [ ] A simple unlock (for example, a gate that opens with N stars)
-- [ ] A few kart-plus-foot puzzles (ramp to a high ledge, kart on a pressure plate)
+### Milestone 4: Hub and first zone (Dino Valley)
+- [x] Greybox hub area with a path to the first zone (walled hub, plaza, lookout tower, kart ramp, three "coming soon" gates)
+- [x] First zone, Dino Valley: road, rib-cage arches, a climbable brachiosaurus, an egg nest, trees, and a volcano backdrop
+- [x] Collectible balls (green and blue worth 1, rainbow worth 10, as chosen by Silas) and a ball counter on the HUD
+- [x] A simple unlock: the Dino Valley gate opens with 15 balls
+- [x] Kart-plus-foot puzzles: a kart jump onto a mesa, and a kart-only pressure plate that opens a cage
+- [x] Progress saves between sessions (balls collected and gates opened)
+- [ ] Playtest with Silas and tune
 
 **Done when:** Silas can explore and collect for about 10 minutes.
 
