@@ -71,7 +71,7 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 - [x] Auto-reset when out of bounds, plus a manual reset button
 - [x] Optional auto-accelerate assist
 - [x] Greybox kart test track (loop, corners, ramps, bumps, pillars, open infield)
-- [ ] Playtest with the controller and tune the handling
+- [x] Playtest with the controller and tune the handling
 
 **Done when:** driving around a test area is fun on its own.
 
