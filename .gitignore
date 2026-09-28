@@ -1,0 +1,16 @@
+# Godot 4 cache and generated files
+.godot/
+/android/
+
+# Exported game builds
+/builds/
+
+# Blender backups
+*.blend1
+*.blend2
+
+# OS / editor clutter
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
