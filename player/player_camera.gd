@@ -50,6 +50,17 @@ func snap_to_target() -> void:
 	reset_physics_interpolation()
 
 
+## Swing straight round behind a character facing `yaw` and snap there.
+func look_along(yaw: float) -> void:
+	_yaw = yaw
+	_pitch = deg_to_rad(default_pitch_degrees)
+	snap_to_target()
+
+
+func get_camera() -> Camera3D:
+	return $Pitch/SpringArm3D/Camera3D
+
+
 func _physics_process(delta: float) -> void:
 	var look := Input.get_vector("camera_left", "camera_right", "camera_up", "camera_down")
 	if look != Vector2.ZERO:

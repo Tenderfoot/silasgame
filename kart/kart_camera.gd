@@ -43,6 +43,10 @@ func snap_to_target() -> void:
 	reset_physics_interpolation()
 
 
+func get_camera() -> Camera3D:
+	return _camera
+
+
 func _physics_process(delta: float) -> void:
 	var previous := global_position
 	var goal := _target_point()

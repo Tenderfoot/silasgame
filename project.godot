@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Silas Game"
 config/description="Cartoon 3D platformer and kart racer starring Pip Sprocket."
-run/main_scene="res://world/test_level.tscn"
+run/main_scene="res://world/playground.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -79,6 +79,10 @@ kart_drift={
 kart_reset={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":82), Object(InputEventJoypadButton,"device":-1,"button_index":3)]
+}
+kart_toggle={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":69), Object(InputEventJoypadButton,"device":-1,"button_index":2)]
 }
 
 [layer_names]

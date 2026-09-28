@@ -30,8 +30,9 @@ Scenes (`.tscn`) and their scripts (`.gd`) live together in feature folders. Bin
 
 ## Test scenes
 
-- `world/test_level.tscn` (main scene, F5): Pip on foot
-- `world/kart_test.tscn` (open it, then F6): the kart on its test track
+- `world/playground.tscn` (main scene, F5): walk, summon the kart, and drive between the jump course and the kart track
+- `world/test_level.tscn` (open it, then F6): Pip on foot only
+- `world/kart_test.tscn` (open it, then F6): the kart only, on its test track
 
 ## Scripted playtests
 
@@ -52,3 +53,4 @@ godot --headless --path . res://tests/kart_drive_test.tscn
 | Brake / reverse | LT or B | S |
 | Drift (hold while steering) | RB | Shift |
 | Reset kart | Y | R |
+| Hop in / out of the kart (summons it if it's far away) | X | E |

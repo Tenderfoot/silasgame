@@ -76,10 +76,12 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 **Done when:** driving around a test area is fun on its own.
 
 ### Milestone 3: Hop in and out
-- [ ] Summon the kart anywhere with one button
-- [ ] Fast hop-in and hop-out (about 0.3 seconds or less)
-- [ ] Switch cameras and controls between on-foot and kart modes
-- [ ] Handle edge cases: summoning in tight spaces, on slopes, or mid-air
+- [x] Summon the kart anywhere with one button (X / E): hops into it if nearby, poofs it in if not
+- [x] Fast hop-in and hop-out (0.25 s hop in; instant hop out with a launch)
+- [x] Switch cameras and controls between on-foot and kart modes (0.3 s camera blend)
+- [x] Handle edge cases: summoning in tight spaces, on slopes, or mid-air
+- [x] Playground scene joining the jump course and kart track (new main scene)
+- [ ] Playtest with the controller and tune
 
 **Done when:** you can switch between walking and driving smoothly and repeatedly.
 

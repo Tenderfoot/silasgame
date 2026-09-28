@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/pip.gd" id="1_pip"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://kart/kart.tscn" id="3_kart"]
+
+[node name="Pip" type="Node3D"]
+process_physics_priority = 20
+script = ExtResource("1_pip")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="Kart" parent="." instance=ExtResource("3_kart")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+top_level = true
+fov = 65.0
