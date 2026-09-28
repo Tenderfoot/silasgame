@@ -1,0 +1,152 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://player/player_camera.tscn" id="2_camera"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fur"]
+albedo_color = Color(0.55, 0.57, 0.62, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.13, 0.13, 0.16, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_light"]
+albedo_color = Color(0.95, 0.93, 0.88, 1)
+roughness = 0.9
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.35
+height = 1.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_mask"]
+size = Vector3(0.52, 0.13, 0.12)
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_muzzle"]
+radius = 0.14
+height = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_nose"]
+radius = 0.06
+height = 0.12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ear"]
+top_radius = 0.0
+bottom_radius = 0.1
+height = 0.22
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tail"]
+radius = 0.1
+height = 0.6
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+colors = PackedColorArray(0, 0, 0, 0.55, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shadow"]
+gradient = SubResource("Gradient_shadow")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.3
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Visual" type="Node3D" parent="Model"]
+
+[node name="Body" type="MeshInstance3D" parent="Model/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+layers = 2
+mesh = SubResource("CapsuleMesh_body")
+material_override = SubResource("StandardMaterial3D_fur")
+
+[node name="Mask" type="MeshInstance3D" parent="Model/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -0.28)
+layers = 2
+mesh = SubResource("BoxMesh_mask")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Model/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.97, -0.34)
+layers = 2
+mesh = SubResource("SphereMesh_eye")
+material_override = SubResource("StandardMaterial3D_light")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Model/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.97, -0.34)
+layers = 2
+mesh = SubResource("SphereMesh_eye")
+material_override = SubResource("StandardMaterial3D_light")
+
+[node name="Muzzle" type="MeshInstance3D" parent="Model/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.26)
+layers = 2
+mesh = SubResource("SphereMesh_muzzle")
+material_override = SubResource("StandardMaterial3D_light")
+
+[node name="Nose" type="MeshInstance3D" parent="Model/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, -0.4)
+layers = 2
+mesh = SubResource("SphereMesh_nose")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="EarLeft" type="MeshInstance3D" parent="Model/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 1.24, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_ear")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="EarRight" type="MeshInstance3D" parent="Model/Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 1.24, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_ear")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="Tail" type="MeshInstance3D" parent="Model/Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.643, 0.766, 0, -0.766, 0.643, 0, 0.45, 0.45)
+layers = 2
+mesh = SubResource("CapsuleMesh_tail")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="ShadowRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+target_position = Vector3(0, -60, 0)
+collision_mask = 1
+
+[node name="BlobShadow" type="Decal" parent="."]
+top_level = true
+size = Vector3(0.9, 1, 0.9)
+texture_albedo = SubResource("GradientTexture2D_shadow")
+cull_mask = 1
+
+[node name="CameraRig" parent="." instance=ExtResource("2_camera")]
+
+[node name="Fader" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="FadeRect" type="ColorRect" parent="Fader"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

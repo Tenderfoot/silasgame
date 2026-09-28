@@ -46,19 +46,20 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 ### Milestone 0: Setup
 - [x] Install Godot 4.7 (standard edition)
 - [x] Run `git lfs install`
-- [ ] Connect an Xbox-compatible controller
+- [x] Connect an Xbox-compatible controller
 - [x] Scaffold the Godot project, folder structure, `.gitignore`, and `.gitattributes` (LFS)
 - [x] Rename the branch to `main`, create the private GitHub repo, and push
 
 **Done when:** the project opens in Godot and is on GitHub.
 
 ### Milestone 1: On foot
-- [ ] Capsule "Pip" player controller: run, jump, double jump
-- [ ] Coyote time and jump buffering
-- [ ] Drop shadow / landing indicator
-- [ ] Third-person orbit camera with controller support
-- [ ] Respawn at the last safe spot after a fall
-- [ ] Greybox test level with ledges, gaps, and stairs
+- [x] Capsule "Pip" player controller: run, jump, double jump
+- [x] Coyote time and jump buffering
+- [x] Drop shadow / landing indicator
+- [x] Third-person orbit camera with controller support
+- [x] Respawn at the last safe spot after a fall
+- [x] Greybox test level with ledges, gaps, jump-up steps, and a ramp
+- [x] Playtest with the controller and tune the feel
 
 **Done when:** running and jumping around the test level feels good.
 
