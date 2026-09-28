@@ -81,7 +81,7 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 - [x] Switch cameras and controls between on-foot and kart modes (0.3 s camera blend)
 - [x] Handle edge cases: summoning in tight spaces, on slopes, or mid-air
 - [x] Playground scene joining the jump course and kart track (new main scene)
-- [ ] Playtest with the controller and tune
+- [x] Playtest with the controller and tune
 
 **Done when:** you can switch between walking and driving smoothly and repeatedly.
 
