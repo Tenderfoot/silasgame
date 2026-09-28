@@ -60,6 +60,8 @@ func _ready() -> void:
 func set_active(active: bool) -> void:
 	visible = active
 	process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	# Left-behind body mustn't pick up balls or trigger gates while Pip is driving.
+	$CollisionShape3D.set_deferred("disabled", not active)
 
 
 ## Put Pip at `at` facing `yaw` and send him flying with `launch_velocity` (e.g. hopping out of the kart).

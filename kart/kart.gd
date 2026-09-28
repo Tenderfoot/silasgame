@@ -62,6 +62,7 @@ const SPARK_COLORS: Array[Color] = [Color(1, 1, 1), Color(0.3, 0.6, 1.0), Color(
 var heading := 0.0
 
 @onready var _ball: RigidBody3D = $Ball
+@onready var _ball_shape: CollisionShape3D = $Ball/CollisionShape3D
 @onready var _ground_ray: RayCast3D = $Ball/GroundRay
 @onready var _shadow_ray: RayCast3D = $Ball/ShadowRay
 @onready var _blob_shadow: Decal = $BlobShadow
@@ -111,6 +112,7 @@ func stow() -> void:
 	visible = false
 	_ball.freeze = true
 	_ball.linear_velocity = Vector3.ZERO
+	_ball_shape.set_deferred("disabled", true)
 	_clear_drive_state()
 
 
@@ -124,6 +126,7 @@ func summon(at: Vector3, new_heading: float, velocity: Vector3, fallback_safe_po
 	_stowed = false
 	visible = true
 	_ball.freeze = false
+	_ball_shape.disabled = false
 	_clear_drive_state()
 	_ball.global_position = at + Vector3.UP * BALL_RADIUS
 	_ball.linear_velocity = velocity

@@ -19,8 +19,9 @@ A cartoon 3D platformer and kart racer starring Pip Sprocket the raccoon, built 
 |---|---|
 | `player/` | Pip's on-foot controller, camera, and scenes |
 | `kart/` | Kart controller, camera, and scenes |
-| `world/` | Hub, zones, race tracks, and level pieces |
+| `world/` | Hub, zones, race tracks, and level pieces (`world/props/` has gates, trees, plates, cages) |
 | `ui/` | Menus and HUD |
+| `collectibles/` | Balls and anything else you can pick up |
 | `common/` | Shared scripts and utilities |
 | `assets/` | Models, textures, audio, and materials |
 | `tests/` | Scripted playtests (excluded from exported builds) |
@@ -30,7 +31,8 @@ Scenes (`.tscn`) and their scripts (`.gd`) live together in feature folders. Bin
 
 ## Test scenes
 
-- `world/playground.tscn` (main scene, F5): walk, summon the kart, and drive between the jump course and the kart track
+- `world/overworld.tscn` (main scene, F5): the hub and Dino Valley, with balls to collect
+- `world/playground.tscn` (open it, then F6): walk, summon the kart, and drive between the jump course and the kart track
 - `world/test_level.tscn` (open it, then F6): Pip on foot only
 - `world/kart_test.tscn` (open it, then F6): the kart only, on its test track
 
@@ -54,3 +56,11 @@ godot --headless --path . res://tests/kart_drive_test.tscn
 | Drift (hold while steering) | RB | Shift |
 | Reset kart | Y | R |
 | Hop in / out of the kart (summons it if it's far away) | X | E |
+
+## Saved progress
+
+Balls collected and gates opened are saved automatically to `%APPDATA%\Godot\app_userdata\Silas Game\save.json`. To start fresh, run the game once with `--reset-save`:
+
+```bash
+godot --path . -- --reset-save
+```

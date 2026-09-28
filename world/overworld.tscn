@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/sky_and_sun.tscn" id="1_sky"]
+[ext_resource type="PackedScene" path="res://player/pip.tscn" id="2_pip"]
+[ext_resource type="PackedScene" path="res://world/hub.tscn" id="3_hub"]
+[ext_resource type="PackedScene" path="res://world/dino_valley.tscn" id="4_valley"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="5_hud"]
+
+[node name="Overworld" type="Node3D"]
+
+[node name="SkyAndSun" parent="." instance=ExtResource("1_sky")]
+
+[node name="Pip" parent="." instance=ExtResource("2_pip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 20)
+
+[node name="Hub" parent="." instance=ExtResource("3_hub")]
+
+[node name="DinoValley" parent="." instance=ExtResource("4_valley")]
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]

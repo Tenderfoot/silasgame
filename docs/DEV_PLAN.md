@@ -85,12 +85,14 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 
 **Done when:** you can switch between walking and driving smoothly and repeatedly.
 
-### Milestone 4: Hub and first zone
-- [ ] Greybox hub area with a path to the first zone
-- [ ] First zone with kart roads, platforming spots, and ramps
-- [ ] Collectibles (coins or stars) and a counter on the HUD
-- [ ] A simple unlock (for example, a gate that opens with N stars)
-- [ ] A few kart-plus-foot puzzles (ramp to a high ledge, kart on a pressure plate)
+### Milestone 4: Hub and first zone (Dino Valley)
+- [x] Greybox hub area with a path to the first zone (walled hub, plaza, lookout tower, kart ramp, three "coming soon" gates)
+- [x] First zone, Dino Valley: road, rib-cage arches, a climbable brachiosaurus, an egg nest, trees, and a volcano backdrop
+- [x] Collectible balls (green and blue worth 1, rainbow worth 10, as chosen by Silas) and a ball counter on the HUD
+- [x] A simple unlock: the Dino Valley gate opens with 15 balls
+- [x] Kart-plus-foot puzzles: a kart jump onto a mesa, and a kart-only pressure plate that opens a cage
+- [x] Progress saves between sessions (balls collected and gates opened)
+- [ ] Playtest with Silas and tune
 
 **Done when:** Silas can explore and collect for about 10 minutes.
 

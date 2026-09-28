@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/cage.gd" id="1_cage"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bars"]
+albedo_color = Color(0.35, 0.35, 0.4, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bar"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 3.2
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lid"]
+top_radius = 1.2
+bottom_radius = 2.0
+height = 0.5
+radial_segments = 16
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cage"]
+height = 3.6
+radius = 1.9
+
+[node name="Cage" type="Node3D"]
+script = ExtResource("1_cage")
+
+[node name="Bars" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("CylinderShape3D_cage")
+
+[node name="Lid" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 0)
+mesh = SubResource("CylinderMesh_lid")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar0" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 1.6, 1.800)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar1" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.058, 1.6, 1.456)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar2" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.712, 1.6, 0.556)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar3" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.712, 1.6, -0.556)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar4" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.058, 1.6, -1.456)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar5" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000, 1.6, -1.800)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar6" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.058, 1.6, -1.456)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar7" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.712, 1.6, -0.556)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar8" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.712, 1.6, 0.556)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
+
+[node name="Bar9" type="MeshInstance3D" parent="Bars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.058, 1.6, 1.456)
+mesh = SubResource("CylinderMesh_bar")
+material_override = SubResource("StandardMaterial3D_bars")
