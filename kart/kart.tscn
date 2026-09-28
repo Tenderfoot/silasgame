@@ -1,0 +1,243 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://kart/kart.gd" id="1_kart"]
+[ext_resource type="PackedScene" path="res://kart/kart_camera.tscn" id="2_camera"]
+[ext_resource type="PackedScene" path="res://player/pip_model.tscn" id="3_pip"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
+friction = 0.0
+bounce = 0.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ball"]
+radius = 0.5
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+colors = PackedColorArray(0, 0, 0, 0.55, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shadow"]
+gradient = SubResource("Gradient_shadow")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rust"]
+albedo_color = Color(0.82, 0.45, 0.22, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_can"]
+albedo_color = Color(0.55, 0.63, 0.68, 1)
+metallic = 0.5
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tire"]
+albedo_color = Color(0.15, 0.15, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_odd_tire"]
+albedo_color = Color(0.95, 0.8, 0.2, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rocket"]
+albedo_color = Color(0.85, 0.2, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flame"]
+shading_mode = 0
+albedo_color = Color(1, 0.6, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_chassis"]
+size = Vector3(1.1, 0.25, 1.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_can"]
+top_radius = 0.42
+bottom_radius = 0.38
+height = 0.5
+radial_segments = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_steering"]
+inner_radius = 0.1
+outer_radius = 0.14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rocket"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.7
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_flame"]
+top_radius = 0.0
+bottom_radius = 0.12
+height = 0.6
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_front_wheel"]
+top_radius = 0.26
+bottom_radius = 0.26
+height = 0.22
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rear_wheel"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.28
+radial_segments = 8
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
+resource_local_to_scene = true
+direction = Vector3(0, 0.6, 1)
+spread = 30.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.5
+gravity = Vector3(0, -12, 0)
+scale_min = 0.6
+scale_max = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+radius = 0.05
+height = 0.1
+radial_segments = 6
+rings = 3
+
+[node name="Kart" type="Node3D"]
+script = ExtResource("1_kart")
+
+[node name="Ball" type="RigidBody3D" parent="."]
+top_level = true
+collision_layer = 4
+collision_mask = 1
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+physics_material_override = SubResource("PhysicsMaterial_ball")
+gravity_scale = 2.0
+can_sleep = false
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball"]
+shape = SubResource("SphereShape3D_ball")
+
+[node name="GroundRay" type="RayCast3D" parent="Ball"]
+target_position = Vector3(0, -0.75, 0)
+collision_mask = 1
+
+[node name="ShadowRay" type="RayCast3D" parent="Ball"]
+target_position = Vector3(0, -60, 0)
+collision_mask = 1
+
+[node name="BlobShadow" type="Decal" parent="."]
+top_level = true
+size = Vector3(1.5, 1.5, 2.1)
+texture_albedo = SubResource("GradientTexture2D_shadow")
+cull_mask = 1
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Body" type="Node3D" parent="Model"]
+
+[node name="Chassis" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+layers = 2
+mesh = SubResource("BoxMesh_chassis")
+material_override = SubResource("StandardMaterial3D_rust")
+
+[node name="Can" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.15)
+layers = 2
+mesh = SubResource("CylinderMesh_can")
+material_override = SubResource("StandardMaterial3D_can")
+
+[node name="Driver" parent="Model/Body" instance=ExtResource("3_pip")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0.5, 0.15)
+
+[node name="SteeringWheel" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.866, 0, 0.866, 0.5, 0, 0.95, -0.35)
+layers = 2
+mesh = SubResource("TorusMesh_steering")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="Rocket" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.75, 0.75)
+layers = 2
+mesh = SubResource("CylinderMesh_rocket")
+material_override = SubResource("StandardMaterial3D_rocket")
+
+[node name="BoostFlame" type="Node3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 1.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Body/BoostFlame"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.3)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_flame")
+material_override = SubResource("StandardMaterial3D_flame")
+
+[node name="WheelFL" type="Node3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.26, -0.6)
+
+[node name="Spin" type="Node3D" parent="Model/Body/WheelFL"]
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Body/WheelFL/Spin"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_front_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="WheelFR" type="Node3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.26, -0.6)
+
+[node name="Spin" type="Node3D" parent="Model/Body/WheelFR"]
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Body/WheelFR/Spin"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_front_wheel")
+material_override = SubResource("StandardMaterial3D_odd_tire")
+
+[node name="WheelRL" type="Node3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.36, 0.55)
+
+[node name="Spin" type="Node3D" parent="Model/Body/WheelRL"]
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Body/WheelRL/Spin"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_rear_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="WheelRR" type="Node3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.36, 0.55)
+
+[node name="Spin" type="Node3D" parent="Model/Body/WheelRR"]
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Body/WheelRR/Spin"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_rear_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="SparksLeft" type="GPUParticles3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.05, 0.85)
+emitting = false
+amount = 24
+lifetime = 0.3
+local_coords = false
+process_material = SubResource("ParticleProcessMaterial_sparks")
+draw_pass_1 = SubResource("SphereMesh_spark")
+
+[node name="SparksRight" type="GPUParticles3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.05, 0.85)
+emitting = false
+amount = 24
+lifetime = 0.3
+local_coords = false
+process_material = SubResource("ParticleProcessMaterial_sparks")
+draw_pass_1 = SubResource("SphereMesh_spark")
+
+[node name="CameraRig" parent="." instance=ExtResource("2_camera")]

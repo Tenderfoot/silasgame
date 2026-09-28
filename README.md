@@ -23,6 +23,32 @@ A cartoon 3D platformer and kart racer starring Pip Sprocket the raccoon, built 
 | `ui/` | Menus and HUD |
 | `common/` | Shared scripts and utilities |
 | `assets/` | Models, textures, audio, and materials |
+| `tests/` | Scripted playtests (excluded from exported builds) |
 | `docs/` | Design and planning docs |
 
 Scenes (`.tscn`) and their scripts (`.gd`) live together in feature folders. Binary assets (`.glb`, `.png`, `.wav`, and similar) are stored with Git LFS; see `.gitattributes`.
+
+## Test scenes
+
+- `world/test_level.tscn` (main scene, F5): Pip on foot
+- `world/kart_test.tscn` (open it, then F6): the kart on its test track
+
+## Scripted playtests
+
+Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). Run one headless from the project folder:
+
+```bash
+godot --headless --path . res://tests/kart_drive_test.tscn
+```
+
+## Controls
+
+| Action | Controller | Keyboard |
+|---|---|---|
+| Move / steer | Left stick | WASD |
+| Jump / double jump | A | Space |
+| Camera (on foot) | Right stick | Arrow keys |
+| Accelerate | RT or A | W |
+| Brake / reverse | LT or B | S |
+| Drift (hold while steering) | RB | Shift |
+| Reset kart | Y | R |

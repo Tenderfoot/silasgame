@@ -64,12 +64,14 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 **Done when:** running and jumping around the test level feels good.
 
 ### Milestone 2: Kart
-- [ ] Sphere-kart controller: accelerate, brake/reverse, steer
-- [ ] Visual kart follows the sphere, tilting and leaning to fake suspension
-- [ ] Drift with a mini-turbo boost
-- [ ] Chase camera with a speed-based FOV
-- [ ] Auto-reset when flipped or out of bounds
-- [ ] Optional auto-accelerate assist
+- [x] Sphere-kart controller: accelerate, brake/reverse, steer
+- [x] Visual kart follows the sphere, tilting and leaning to fake suspension
+- [x] Drift with a mini-turbo boost
+- [x] Chase camera with a speed-based FOV
+- [x] Auto-reset when out of bounds, plus a manual reset button
+- [x] Optional auto-accelerate assist
+- [x] Greybox kart test track (loop, corners, ramps, bumps, pillars, open infield)
+- [ ] Playtest with the controller and tune the handling
 
 **Done when:** driving around a test area is fun on its own.
 

@@ -39,7 +39,6 @@ extends CharacterBody3D
 @onready var _camera_rig: PlayerCamera = $CameraRig
 @onready var _shadow_ray: RayCast3D = $ShadowRay
 @onready var _blob_shadow: Decal = $BlobShadow
-@onready var _fade_rect: ColorRect = $Fader/FadeRect
 
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
@@ -185,12 +184,8 @@ func _update_shadow() -> void:
 
 func _respawn() -> void:
 	_respawning = true
-	var tween := create_tween()
-	tween.tween_property(_fade_rect, "color:a", 1.0, 0.25)
-	tween.tween_callback(_teleport_to_safe_position)
-	tween.tween_interval(0.1)
-	tween.tween_property(_fade_rect, "color:a", 0.0, 0.3)
-	tween.tween_callback(func() -> void: _respawning = false)
+	await ScreenFader.fade_through(_teleport_to_safe_position)
+	_respawning = false
 
 
 func _teleport_to_safe_position() -> void:

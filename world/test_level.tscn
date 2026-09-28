@@ -161,7 +161,7 @@ size = Vector3(3, 3.5, 3)
 material = SubResource("ShaderMaterial_ledges")
 
 [node name="Ramp" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, -20, 1.45, -2)
+transform = Transform3D(1, 0, 0, 0, 0.94, -0.342, 0, 0.342, 0.94, -20, 1.45, -2)
 use_collision = true
 size = Vector3(4, 0.5, 10)
 material = SubResource("ShaderMaterial_ramp")
