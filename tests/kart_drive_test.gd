@@ -9,6 +9,7 @@ func _ready() -> void:
 	add_child(level)
 	kart = level.get_node("Kart")
 	ball = kart.get_node("Ball")
+	kart.auto_accelerate = true  # the test drives using the assist
 	_run.call_deferred()
 
 func frames(n: int) -> void:

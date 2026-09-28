@@ -10,9 +10,9 @@ extends Node3D
 @export var brake_deceleration := 30.0
 @export var max_reverse_speed := 8.0
 @export var reverse_acceleration := 10.0
-## Drive forward automatically so only steering is needed. Braking still works.
+## Assist: drive forward automatically so only steering is needed. Braking still works.
 ## Waits for the player to touch a control first (at the start and after a reset).
-@export var auto_accelerate := true
+@export var auto_accelerate := false
 
 @export_group("Steering")
 ## Turn rate in radians per second at full lock.
