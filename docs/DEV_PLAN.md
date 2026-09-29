@@ -92,7 +92,7 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 - [x] A simple unlock: the Dino Valley gate opens with 15 balls
 - [x] Kart-plus-foot puzzles: a kart jump onto a mesa, and a kart-only pressure plate that opens a cage
 - [x] Progress saves between sessions (balls collected and gates opened)
-- [ ] Playtest with Silas and tune
+- [x] Playtest with Silas and tune
 
 **Done when:** Silas can explore and collect for about 10 minutes.
 

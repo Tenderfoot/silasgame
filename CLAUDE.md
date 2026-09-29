@@ -1,0 +1,89 @@
+# Silas Game: notes for Claude
+
+A cartoon 3D platformer / kart racer built in Godot 4.7 (GDScript) by Grant for his 6-year-old son **Silas**. Family project, just for fun, Windows only, controller-first. The plan and milestones are in [docs/DEV_PLAN.md](docs/DEV_PLAN.md); the README has controls, scenes, and how to run things.
+
+## Where things stand
+
+- **Done:** Milestones 0–4, all merged to `main` and playtested by Silas (he had a blast).
+  - on foot: run, jump, double jump
+  - the Junker kart: drift and mini-turbo
+  - hop in/out and summoning the kart
+  - the hub and Dino Valley, with collectible balls and saved progress
+- **Next:** Milestone 5, the first race (track, checkpoints and laps, 3 AI racers, countdown, results, gentle rubber-banding). Then 6 (look and feel), then 7 (playtest and Windows build).
+- **Everything is greybox.** No real models, textures, or audio yet; that's Milestone 6.
+
+## Design rules (the player is 6)
+
+- No failure punishment: no lives or game over. Falls fade out and put you back on safe ground.
+- Forgiving tuning (generous jumps, coyote time, jump buffer, blob shadow under Pip and the kart).
+- Icons and numbers, not words (the HUD is a ball picture and a big number).
+- Keep scope small. Out of scope unless Grant asks: multiplayer, online, narrative, enemies, Mario Kart-style items.
+- Silas has made design calls; respect them:
+  - Pip Sprocket the raccoon is the hero.
+  - Collectibles are **balls**: green and blue worth 1, rainbow worth 10.
+  - Zone 1 is **Dino Valley**.
+- Every character has only basic movement plus a double jump (no unique abilities for now), and a fixed kart.
+
+## Workflow Grant likes
+
+- One branch per milestone, **stacked PRs** (each branch off the previous milestone, PR based on it). Grant merges.
+- Before each milestone, propose a plan with defaults and ask the few questions that matter; wait for "go".
+- Each milestone's last checklist item is "Playtest… and tune". Tick it only after Grant says it plays well.
+- Grant runs things from PowerShell. Give him copy-pasteable commands. `godot` is on his PATH via `%LOCALAPPDATA%\bin\godot.cmd` (it points at the console exe for 4.7.2).
+- The GitHub CLI is installed at `C:\Program Files\GitHub CLI\gh.exe` (not on PATH in bash), logged in as `Tenderfoot`. The repo is `Tenderfoot/silasgame` (private).
+
+## Running and testing
+
+The Godot exe (use the full path from bash):
+`C:\Users\grant\AppData\Local\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64_console.exe`
+
+```bash
+godot --headless --path . --import                            # after adding scripts or scenes: catches parse errors, makes .uid files
+godot --headless --path . res://tests/hub_zone_test.tscn      # run one scripted playtest
+godot --path . --resolution 1280x720 --write-movie out.png --fixed-fps 30 --quit-after 45 res://world/overworld.tscn   # screenshot frames
+```
+
+- `tests/` holds scripted playtests: `player_movement_test`, `kart_drive_test`, `hop_test`, and `hub_zone_test`. Each loads a level, presses inputs, and **prints measurements** (they don't assert).
+  - Run all four after any gameplay change and compare the numbers: jump peak 2.29 / double 4.17, kart top speed 22, drift slip ~23°, boost 29.7, mesa jump lands.
+  - `hop_test` and `hub_zone_test` also save screenshots when run windowed with `SHOTS_DIR=<dir>` set. **Look at screenshots** for anything visual; several bugs were only caught that way.
+- `tests/` is excluded from exports. Export templates are **not installed yet** (Editor → Manage Export Templates), so `builds/` is empty. The Windows export preset outputs `builds/windows/SilasGame.exe`.
+- The save file is `%APPDATA%\Godot\app_userdata\Silas Game\save.json`. Run with `-- --reset-save` to wipe it. Tests set `GameState.persist = false` so they never touch it.
+
+## Gotchas (learned the hard way)
+
+- **`.tscn` `Transform3D(...)` is row-major**: `(x.x, y.x, z.x, x.y, y.y, z.y, x.z, y.z, z.z, origin)`. Hand-writing rotations column-wise inverts them. Yaw +90° is `Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, ...)`. When unsure, check with `var_to_str(node.transform)` in a headless script.
+- **Autoloads don't exist under `--script` mode.** Write tests as scenes (`extends Node`) instead.
+- **Don't run `python3`.** It's the Windows Store stub and hangs. Use sed, perl, or awk.
+- `CharacterBody3D` can't walk up steps; use ramps or hop-up blocks. The floor limit is 45°, so the dino neck (35°) is walkable.
+- **Physics interpolation is on.**
+  - Move 3D things in `_physics_process`.
+  - Tweens on 3D nodes use `TWEEN_PROCESS_PHYSICS`.
+  - Call `reset_physics_interpolation()` after teleports.
+- When testing, watch that scripted drives don't run off level edges or park near "far" test spots. Most test "failures" so far were test-setup mistakes.
+
+## Architecture cheat sheet
+
+- **Autoloads:**
+  - `ScreenFader`: `fade_through(callable)`, used by respawn and kart reset.
+  - `GameState`: balls and opened gates, `balls_changed` signal, JSON save.
+- **Physics layers:** 1 = world, 2 = player, 3 = kart (bit value 4). Pickups and gate triggers mask players and the kart (value 6). The pressure plate masks the kart only (4).
+- **Render layer 2 = characters.** Blob-shadow decals use cull mask 1, so they don't draw on Pip or the kart.
+- **`player/pip.tscn`** holds the walking `Player` (CharacterBody3D), the `Kart`, and the one real `Camera3D`. `pip.gd` switches modes with `kart_toggle` (X / E) and blends the camera between the two rigs.
+- **`kart/kart.gd`:** an invisible frictionless, rotation-locked RigidBody ball does the physics, and the model follows it.
+  - Grip swings velocity toward the heading; slip ≈ turn rate / grip.
+  - `player_controlled`, `stow()` and `summon()` support parking.
+- **`player/pip_model.tscn`** is Pip's look, reused on foot and seated in the kart.
+- **Levels are composed from reusable scenes:**
+  - `world/overworld.tscn` (main) = sky + Pip + `hub.tscn` + `dino_valley.tscn` + HUD.
+  - `world/playground.tscn`, `test_level.tscn` and `kart_test.tscn` are focused test scenes built from `jump_course.tscn` and `kart_track.tscn`.
+- **Level pieces:** `collectibles/ball_group.gd` is a `@tool` that lays out lines, arcs and rings of balls. `world/props/` has `ball_gate`, `pressure_plate`, `cage` and `tree`. Hook a plate to a cage with a `[connection]` in the level scene.
+- **Greybox look:** `common/greybox.gdshader`, a world-space grid for judging distances. Levels are CSG shapes with `use_collision`.
+- Tunables are `@export` vars in groups with `##` doc comments, so Grant can tune them in the Inspector.
+
+## Known gaps and ideas for later
+
+- Nothing hints that the Dino Valley pressure plate needs the kart.
+- Pip walks through a parked kart (no collision between them).
+- There's no in-game way to reset progress (only `--reset-save`). A deliberate shortcut or a menu option fits Milestone 7.
+- The mesa kart jump needs close to full speed; watch whether it's too hard.
+- Auto-accelerate is off by default (Grant's call) and is available as a checkbox on the Kart.
