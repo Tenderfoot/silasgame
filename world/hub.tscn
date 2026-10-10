@@ -181,9 +181,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -41)
 required_balls = 15
 gate_id = "hub_to_dino_valley"
 
-[node name="ComingSoonEast" parent="Gates" instance=ExtResource("gate")]
+[node name="ToSkyIslands" parent="Gates" instance=ExtResource("gate")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, 0)
-required_balls = 0
+required_balls = 50
 
 [node name="ComingSoonWest" parent="Gates" instance=ExtResource("gate")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -41, 0, 0)
@@ -234,6 +234,10 @@ material = SubResource("Mat_ramp")
 [node name="DinoLoopTrophy" parent="." instance=ExtResource("trophy_stand")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -12)
 race_id = "dino_loop"
+
+[node name="CloudCircuitTrophy" parent="." instance=ExtResource("trophy_stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -12)
+race_id = "cloud_circuit"
 
 [node name="Trees" type="Node3D" parent="."]
 

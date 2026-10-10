@@ -106,6 +106,18 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 
 **Done when:** a full race runs from start to finish and is winnable by a kid.
 
+### Milestone 5b: Sky Islands
+- [x] A rainbow road spiralling up from the hub's east gate (opens with 50 balls) to floating islands
+- [x] Islands joined by cloud bridges: the Landing, the Meadow, and the Castle
+- [x] Bouncy clouds that launch Pip and the kart (pink means bouncy)
+- [x] Hot-air balloons to hop between, with a rainbow ball on the last one
+- [x] A sky castle with a rainbow ball on top of the tallest tower (reached with a bouncy cloud)
+- [x] Cloud Circuit race: open edges with no rails, gold edge lines, and a bouncy-cloud strip across the start straight
+- [x] Falling off the islands fades you straight back to safe ground
+- [ ] Playtest with Silas and tune
+
+**Done when:** Silas can get up to the sky, explore it, and win the Cloud Circuit.
+
 ### Milestone 6: Look and feel
 - [ ] Toon shader and outlines
 - [ ] Low-poly Pip model with basic animations (idle, run, jump, double jump, sit in kart)

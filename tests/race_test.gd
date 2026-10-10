@@ -2,13 +2,17 @@ extends Node
 ## Scripted playtest: run this scene headless and read the printed measurements.
 ## Pip's kart is driven by an autopilot at a fixed speed to stand in for players of different skill.
 
-const RACE_SCENE := "res://world/dino_loop_race.tscn"
+## Set RACE_SCENE in the environment to test another track, e.g. res://world/cloud_circuit_race.tscn.
+var race_scene := "res://world/dino_loop_race.tscn"
 
 var level: Node
 var race: Race
 
 
 func _ready() -> void:
+	if not OS.get_environment("RACE_SCENE").is_empty():
+		race_scene = OS.get_environment("RACE_SCENE")
+	print("track: %s" % race_scene)
 	GameState.persist = false
 	GameState.reset_progress()
 	Travel.record_only = true
@@ -42,7 +46,7 @@ func load_scene(path: String) -> Node:
 
 
 func load_race() -> void:
-	race = load_scene(RACE_SCENE)
+	race = load_scene(race_scene)
 	await frames(2)
 
 
@@ -80,9 +84,20 @@ func run_race(label: String, speed: float, idle_first := 0.0) -> int:
 		print("  %s: after idling %.0f s: %s" % [label, idle_first, standings()])
 		pilot.target_speed = speed
 	var timeout := 300.0
+	var falls := {}
+	var last := {}
+	for r in race.racers:
+		falls[r.name] = 0
+		last[r.name] = r.kart.global_position
+	var frame := 0
 	while race.state != Race.State.FINISHED and race.race_time - start_time < timeout:
-		await seconds(5.0)
-		if int(race.race_time) % 20 < 5:
+		await get_tree().physics_frame
+		frame += 1
+		for r in race.racers:
+			if r.kart.global_position.distance_to(last[r.name]) > 3.0:
+				falls[r.name] += 1  # a reset teleport
+			last[r.name] = r.kart.global_position
+		if frame % (60 * 20) == 0:
 			print("    t=%3.0f lap %d place %d | %s" % [race.race_time, race.lap_of(race.pip_racer), race.pip_racer.place, standings()])
 	var pip := race.pip_racer
 	var leader_gap := 0.0
@@ -94,6 +109,7 @@ func run_race(label: String, speed: float, idle_first := 0.0) -> int:
 		laps.append("%.1f" % t)
 	print("  %s: Pip finished=%s place %d in %.1f s (laps %s) | %s" % [
 		label, pip.finished, pip.place, pip.finish_time, ", ".join(laps), standings()])
+	print("    resets: %s" % falls)
 	return pip.place
 
 
@@ -136,7 +152,7 @@ func _run() -> void:
 	print("races (Pip on autopilot at a fixed speed):")
 	var place_fast := await run_race("flat out 22", 22.0)
 	var rewards_after_win := GameState.total_balls
-	print("  rewards after first race: balls=%d trophy=%s" % [rewards_after_win, GameState.has_trophy("dino_loop")])
+	print("  rewards after first race: balls=%d trophy=%s" % [rewards_after_win, GameState.has_trophy(race.race_id)])
 	await seconds(1.6)
 	await shot("3_results")
 	var hud: RaceHud = race.get_node("RaceHUD")
@@ -153,14 +169,17 @@ func _run() -> void:
 	await run_race("idle 15 s then 20", 20.0, 15.0)
 
 	# 4. Back in the world: the arch starts the race, Pip arrives back driving, the trophy shows.
+	var race_id := race.race_id
+	var stand_path := "Hub/DinoLoopTrophy" if race_id == "dino_loop" else "Hub/CloudCircuitTrophy"
+	var arch_path := "DinoValley/RaceArch" if race_id == "dino_loop" else "SkyIslands/RaceArch"
 	var world := load_scene("res://world/overworld.tscn")
 	await frames(5)
 	var pip: Pip = world.get_node("Pip")
-	var stand: TrophyStand = world.get_node("Hub/DinoLoopTrophy")
-	var arch: RaceArch = world.get_node("DinoValley/RaceArch")
+	var stand: TrophyStand = world.get_node(stand_path)
+	var arch: RaceArch = world.get_node(arch_path)
 	print("hub trophy stand shows the cup=%s, arch trophy visible=%s" % [stand.has_trophy(), arch.get_node("Trophy").visible])
 	Travel.last_trip = {}
-	pip.start_driving_at(arch.global_position + Vector3(0, 0, 14), 0.0)
+	pip.start_driving_at(arch.global_position + Vector3(0, 0, 10), 0.0)
 	await frames(10)
 	await shot("4_arch")
 	Input.action_press("kart_accelerate")

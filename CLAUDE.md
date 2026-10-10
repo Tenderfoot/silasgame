@@ -10,6 +10,7 @@ A cartoon 3D platformer / kart racer built in Godot 4.7 (GDScript) by Grant for 
   - hop in/out and summoning the kart
   - the hub and Dino Valley, with collectible balls and saved progress
 - **Built, awaiting playtest:** Milestone 5, the first race (branch `milestone-5-first-race`). Dino Loop: 3 laps against Bramble, Zip, and Hopper, entered through the chequered arch at the end of the Dino Valley road.
+- **Built, awaiting playtest:** Sky Islands (branch `sky-islands`, stacked on Milestone 5), which Grant asked for before Milestone 6. A rainbow road climbs from the hub's east gate (50 balls) to floating islands with bouncy clouds, hot-air balloons, a sky castle, and the Cloud Circuit race (open edges, by request). Silas chose bouncy clouds, balloons, and a castle; he said no rainbow bridges between islands, so those are cloud bridges.
 - **Next:** 6 (look and feel), then 7 (playtest and Windows build). Grant chose in-engine art for 6: models built from primitives, code-generated sound and music, no downloads or Blender.
 - **Everything is greybox.** No real models, textures, or audio yet; that's Milestone 6.
 
@@ -44,10 +45,11 @@ godot --headless --path . res://tests/hub_zone_test.tscn      # run one scripted
 godot --path . --resolution 1280x720 --write-movie out.png --fixed-fps 30 --quit-after 45 res://world/overworld.tscn   # screenshot frames
 ```
 
-- `tests/` holds scripted playtests: `player_movement_test`, `kart_drive_test`, `hop_test`, `hub_zone_test`, and `race_test`. Each loads a level, presses inputs, and **prints measurements** (they don't assert).
+- `tests/` holds scripted playtests: `player_movement_test`, `kart_drive_test`, `hop_test`, `hub_zone_test`, `race_test` (set `RACE_SCENE` to pick a track), and `sky_test`. Each loads a level, presses inputs, and **prints measurements** (they don't assert).
   - Run them all after any gameplay change and compare the numbers: jump peak 2.29 / double 4.17, kart top speed 22, drift slip ~23°, boost 29.7, mesa jump lands. In `race_test`, Pip wins at every autopilot speed (22, 17, 13, and idle-then-20), and a lap at 22 m/s takes about 22.7 s.
   - Add `--fixed-fps 60` and headless tests run about 9x faster than real time (`race_test` takes about 30 s). It works windowed with `SHOTS_DIR` too.
-  - `race_test` prints a Jolt "exceeded the maximum number of jobs" warning and some leaks at exit. Both come from freeing race scenes mid-race; the race scene run on its own is clean.
+  - Under `--fixed-fps`, Jolt sometimes prints "exceeded the maximum number of jobs". It's intermittent and happens with or without new content, never at normal speed. `race_test` also leaks a little at exit because it frees race scenes mid-race. Both are harmless.
+  - `sky_test` should show: rainbow road climb in about 21 s, Pip bounces 6 m and the kart 2.9 m, the balloon hop lands, the castle cloud reaches the tower top (60 m), and a fall comes back in under 2 s.
   - `hop_test` and `hub_zone_test` also save screenshots when run windowed with `SHOTS_DIR=<dir>` set. **Look at screenshots** for anything visual; several bugs were only caught that way.
 - `tests/` is excluded from exports. Export templates are **not installed yet** (Editor → Manage Export Templates), so `builds/` is empty. The Windows export preset outputs `builds/windows/SilasGame.exe`.
 - The save file is `%APPDATA%\Godot\app_userdata\Silas Game\save.json`. Run with `-- --reset-save` to wipe it. Tests set `GameState.persist = false` so they never touch it.
@@ -81,8 +83,9 @@ godot --path . --resolution 1280x720 --write-movie out.png --fixed-fps 30 --quit
 - **Races (`race/`):** `race.gd` sits on the race scene root and holds countdown, laps, places, rubber-banding, results, and rewards, all `@export` tunables. Progress is measured along the racing line (`Path3D`) with `curve.get_closest_offset`; checkpoints are offsets on it, not trigger boxes. `AiRacer` spawns a recolored kart with its own driver model plus an `Autopilot`. Pip uses `stay_in_kart`. The track road and walls are `CSGPolygon3D`s extruded along the same line (`world/dino_loop_line.tres`).
 - **`player/pip_model.tscn`** is Pip's look, reused on foot and seated in the kart.
 - **Levels are composed from reusable scenes:**
-  - `world/overworld.tscn` (main) = sky + Pip + `hub.tscn` + `dino_valley.tscn` + HUD.
+  - `world/overworld.tscn` (main) = sky + Pip + `hub.tscn` + `dino_valley.tscn` + `sky_islands.tscn` + HUD.
   - `world/playground.tscn`, `test_level.tscn` and `kart_test.tscn` are focused test scenes built from `jump_course.tscn` and `kart_track.tscn`.
+- **Sky pieces:** `bouncy_cloud` (an Area3D sized by `size`; it calls `Player.bounce()` or `Kart.launch()`), `hot_air_balloon` (a static basket you stand on), and `fall_zone` (calls `fall_out()` on Pip or the kart). `collectibles/path_balls.gd` lays balls along any Path3D. Roads and tracks are `CSGPolygon3D`s extruded along a Path3D whose curve lives in a `world/*_line.tres`.
 - **Level pieces:** `collectibles/ball_group.gd` is a `@tool` that lays out lines, arcs and rings of balls. `world/props/` has `ball_gate`, `pressure_plate`, `cage` and `tree`. Hook a plate to a cage with a `[connection]` in the level scene.
 - **Greybox look:** `common/greybox.gdshader`, a world-space grid for judging distances. Levels are CSG shapes with `use_collision`.
 - Tunables are `@export` vars in groups with `##` doc comments, so Grant can tune them in the Inspector.
@@ -97,3 +100,5 @@ godot --path . --resolution 1280x720 --write-movie out.png --fixed-fps 30 --quit
 - Rubber-banding is deliberately generous: an AI racer ahead of Pip always drives a bit slower than him, so a kid who keeps moving wins. For more challenge, raise `just_ahead_share` on the race root toward 1.0 or a little above.
 - Hopper the frog is a placeholder third racer; Silas may want to name or recolor the racers.
 - There's no "race again" button; you drive back through the arch.
+- In the Cloud Circuit, the wobbliest test driver (13 m/s) finishes 2nd by about 3 m; every other speed wins. With no rails, watch how often Silas flies off; the edges are gold lines.
+- Balloons don't bob up and down: the basket is safe ground, and respawning onto a moving basket could drop Pip inside it.

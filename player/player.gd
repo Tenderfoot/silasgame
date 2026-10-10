@@ -96,6 +96,22 @@ func get_camera() -> Camera3D:
 	return _camera_rig.get_camera()
 
 
+## Throw Pip straight up (bouncy clouds). Refreshes his double jump.
+func bounce(up_speed: float) -> void:
+	velocity.y = up_speed
+	_coyote_timer = 0.0
+	_jump_buffer_timer = 0.0
+	_air_jumps_used = 0
+	_is_jumping = false
+	_squash(Vector3(0.8, 1.25, 0.8))
+
+
+## Fell somewhere he can't come back from: fade and put him back on safe ground.
+func fall_out() -> void:
+	if not _respawning:
+		_respawn()
+
+
 ## A quick side-to-side wobble to say "can't do that here".
 func wobble() -> void:
 	if _spin_tween:

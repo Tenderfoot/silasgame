@@ -1,0 +1,762 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://common/greybox.gdshader" id="greybox"]
+[ext_resource type="Curve3D" path="res://world/rainbow_road_line.tres" id="rainbow_line"]
+[ext_resource type="PackedScene" path="res://collectibles/ball.tscn" id="ball"]
+[ext_resource type="Script" path="res://collectibles/ball_group.gd" id="ball_group"]
+[ext_resource type="Script" path="res://collectibles/path_balls.gd" id="path_balls"]
+[ext_resource type="PackedScene" path="res://world/props/tree.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://world/props/bouncy_cloud.tscn" id="bouncy"]
+[ext_resource type="PackedScene" path="res://world/props/hot_air_balloon.tscn" id="balloon"]
+[ext_resource type="PackedScene" path="res://world/props/race_arch.tscn" id="race_arch"]
+[ext_resource type="Script" path="res://world/props/fall_zone.gd" id="fall_zone"]
+
+[sub_resource type="BoxShape3D" id="Shape_fall"]
+size = Vector3(190, 20, 170)
+
+[sub_resource type="SphereMesh" id="Mesh_puff"]
+radius = 1.5
+height = 3.0
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="Mat_grass"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.55, 0.78, 0.45, 1)
+shader_parameter/line_color = Color(0.45, 0.66, 0.36, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_road"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.95, 0.95, 0.98, 1)
+shader_parameter/line_color = Color(0.85, 0.86, 0.92, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_bridge"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.97, 0.97, 1.0, 1)
+shader_parameter/line_color = Color(0.86, 0.88, 0.95, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_castle"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.78, 0.72, 0.92, 1)
+shader_parameter/line_color = Color(0.66, 0.6, 0.82, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="StandardMaterial3D" id="Mat_rock"]
+albedo_color = Color(0.6, 0.52, 0.48, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_cloud"]
+albedo_color = Color(0.98, 0.98, 1.0, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.95, 0.45, 0.6, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_flag"]
+albedo_color = Color(0.95, 0.25, 0.25, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_pole"]
+albedo_color = Color(0.35, 0.3, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_band0"]
+albedo_color = Color(0.95, 0.25, 0.25, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_band1"]
+albedo_color = Color(1, 0.6, 0.15, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_band2"]
+albedo_color = Color(1, 0.9, 0.25, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_band3"]
+albedo_color = Color(0.35, 0.8, 0.35, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_band4"]
+albedo_color = Color(0.3, 0.55, 1, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_band5"]
+albedo_color = Color(0.6, 0.35, 0.9, 1)
+roughness = 0.7
+
+[node name="SkyIslands" type="Node3D"]
+
+[node name="RainbowRoad" type="Node3D" parent="."]
+
+[node name="Line" type="Path3D" parent="RainbowRoad"]
+curve = ExtResource("rainbow_line")
+
+[node name="Base" type="CSGPolygon3D" parent="RainbowRoad"]
+use_collision = true
+polygon = PackedVector2Array(-4, -0.8, -4, -0.01, 4, -0.01, 4, -0.8)
+mode = 2
+path_node = NodePath("../Line")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_road")
+
+[node name="Band0" type="CSGPolygon3D" parent="RainbowRoad"]
+use_collision = false
+polygon = PackedVector2Array(-4, -0.02, -4, 0.01, -2.66667, 0.01, -2.66667, -0.02)
+mode = 2
+path_node = NodePath("../Line")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_band0")
+
+[node name="Band1" type="CSGPolygon3D" parent="RainbowRoad"]
+use_collision = false
+polygon = PackedVector2Array(-2.66667, -0.02, -2.66667, 0.01, -1.33333, 0.01, -1.33333, -0.02)
+mode = 2
+path_node = NodePath("../Line")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_band1")
+
+[node name="Band2" type="CSGPolygon3D" parent="RainbowRoad"]
+use_collision = false
+polygon = PackedVector2Array(-1.33333, -0.02, -1.33333, 0.01, 0, 0.01, 0, -0.02)
+mode = 2
+path_node = NodePath("../Line")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_band2")
+
+[node name="Band3" type="CSGPolygon3D" parent="RainbowRoad"]
+use_collision = false
+polygon = PackedVector2Array(0, -0.02, 0, 0.01, 1.33333, 0.01, 1.33333, -0.02)
+mode = 2
+path_node = NodePath("../Line")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_band3")
+
+[node name="Band4" type="CSGPolygon3D" parent="RainbowRoad"]
+use_collision = false
+polygon = PackedVector2Array(1.33333, -0.02, 1.33333, 0.01, 2.66667, 0.01, 2.66667, -0.02)
+mode = 2
+path_node = NodePath("../Line")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_band4")
+
+[node name="Band5" type="CSGPolygon3D" parent="RainbowRoad"]
+use_collision = false
+polygon = PackedVector2Array(2.66667, -0.02, 2.66667, 0.01, 4, 0.01, 4, -0.02)
+mode = 2
+path_node = NodePath("../Line")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_band5")
+
+[node name="RailLeft" type="CSGPolygon3D" parent="RainbowRoad"]
+use_collision = true
+polygon = PackedVector2Array(-4.7, -0.8, -4.7, 0.7, -4, 0.7, -4, -0.8)
+mode = 2
+path_node = NodePath("../Line")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_cloud")
+
+[node name="RailRight" type="CSGPolygon3D" parent="RainbowRoad"]
+use_collision = true
+polygon = PackedVector2Array(4, -0.8, 4, 0.7, 4.7, 0.7, 4.7, -0.8)
+mode = 2
+path_node = NodePath("../Line")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_cloud")
+
+[node name="Islands" type="Node3D" parent="."]
+
+[node name="Landing" type="Node3D" parent="Islands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138, 45, -40)
+
+[node name="Top" type="CSGCylinder3D" parent="Islands/Landing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+use_collision = true
+radius = 16
+height = 3.0
+sides = 28
+material = SubResource("Mat_grass")
+
+[node name="Rock" type="CSGCylinder3D" parent="Islands/Landing"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, -10, 0)
+radius = 15.52
+height = 14
+sides = 28
+cone = true
+material = SubResource("Mat_rock")
+
+[node name="Meadow" type="Node3D" parent="Islands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138, 45, -110)
+
+[node name="Top" type="CSGCylinder3D" parent="Islands/Meadow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+use_collision = true
+radius = 24
+height = 3.0
+sides = 28
+material = SubResource("Mat_grass")
+
+[node name="Rock" type="CSGCylinder3D" parent="Islands/Meadow"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, -13, 0)
+radius = 23.28
+height = 20
+sides = 28
+cone = true
+material = SubResource("Mat_rock")
+
+[node name="Castle" type="Node3D" parent="Islands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 45, -110)
+
+[node name="Top" type="CSGCylinder3D" parent="Islands/Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+use_collision = true
+radius = 22
+height = 3.0
+sides = 28
+material = SubResource("Mat_grass")
+
+[node name="Rock" type="CSGCylinder3D" parent="Islands/Castle"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, -12, 0)
+radius = 21.34
+height = 18
+sides = 28
+cone = true
+material = SubResource("Mat_rock")
+
+[node name="Bridges" type="Node3D" parent="."]
+
+[node name="ToMeadow" type="CSGBox3D" parent="Bridges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138, 44.25, -71)
+use_collision = true
+size = Vector3(10, 1.5, 34)
+material = SubResource("Mat_bridge")
+
+[node name="PuffW12" type="MeshInstance3D" parent="Bridges/ToMeadow"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, -5.2, 0.6, 12)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffE12" type="MeshInstance3D" parent="Bridges/ToMeadow"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, 5.2, 0.6, 12)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffW4" type="MeshInstance3D" parent="Bridges/ToMeadow"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, -5.2, 0.6, 4)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffE4" type="MeshInstance3D" parent="Bridges/ToMeadow"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, 5.2, 0.6, 4)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffW-4" type="MeshInstance3D" parent="Bridges/ToMeadow"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, -5.2, 0.6, -4)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffE-4" type="MeshInstance3D" parent="Bridges/ToMeadow"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, 5.2, 0.6, -4)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffW-12" type="MeshInstance3D" parent="Bridges/ToMeadow"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, -5.2, 0.6, -12)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffE-12" type="MeshInstance3D" parent="Bridges/ToMeadow"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, 5.2, 0.6, -12)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="ToCastle" type="CSGBox3D" parent="Bridges"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103, 44.25, -110)
+use_collision = true
+size = Vector3(24, 1.5, 10)
+material = SubResource("Mat_bridge")
+
+[node name="PuffN-8" type="MeshInstance3D" parent="Bridges/ToCastle"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, -8, 0.6, -5.2)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffS-8" type="MeshInstance3D" parent="Bridges/ToCastle"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, -8, 0.6, 5.2)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffN-2" type="MeshInstance3D" parent="Bridges/ToCastle"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, -2, 0.6, -5.2)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffS-2" type="MeshInstance3D" parent="Bridges/ToCastle"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, -2, 0.6, 5.2)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffN4" type="MeshInstance3D" parent="Bridges/ToCastle"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, 4, 0.6, -5.2)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffS4" type="MeshInstance3D" parent="Bridges/ToCastle"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, 4, 0.6, 5.2)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffN10" type="MeshInstance3D" parent="Bridges/ToCastle"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, 10, 0.6, -5.2)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="PuffS10" type="MeshInstance3D" parent="Bridges/ToCastle"]
+transform = Transform3D(1.0, 0, 0, 0, 0.55, 0, 0, 0, 1.0, 10, 0.6, 5.2)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="Castle" type="Node3D" parent="."]
+
+[node name="Keep" type="CSGBox3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 48, -110)
+use_collision = true
+size = Vector3(14, 6, 14)
+material = SubResource("Mat_castle")
+
+[node name="Ramp" type="CSGBox3D" parent="Castle"]
+transform = Transform3D(0.9078, 0.4195, 0, -0.4195, 0.9078, 0, 0, 0, 1, 83.37, 47.73, -110)
+use_collision = true
+size = Vector3(14.3, 0.6, 5)
+material = SubResource("Mat_castle")
+
+[node name="Tower1" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.6, 54, -115.4)
+use_collision = true
+radius = 1.6
+height = 6.0
+sides = 16
+material = SubResource("Mat_castle")
+
+[node name="Roof1" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.6, 58.5, -115.4)
+radius = 2.1
+height = 3.0
+sides = 16
+cone = true
+material = SubResource("Mat_roof")
+
+[node name="Tower2" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.4, 54, -115.4)
+use_collision = true
+radius = 1.6
+height = 6.0
+sides = 16
+material = SubResource("Mat_castle")
+
+[node name="Roof2" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.4, 58.5, -115.4)
+radius = 2.1
+height = 3.0
+sides = 16
+cone = true
+material = SubResource("Mat_roof")
+
+[node name="Tower3" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.6, 54, -104.6)
+use_collision = true
+radius = 1.6
+height = 6.0
+sides = 16
+material = SubResource("Mat_castle")
+
+[node name="Roof3" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.6, 58.5, -104.6)
+radius = 2.1
+height = 3.0
+sides = 16
+cone = true
+material = SubResource("Mat_roof")
+
+[node name="Tower4" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.4, 54, -104.6)
+use_collision = true
+radius = 1.6
+height = 6.0
+sides = 16
+material = SubResource("Mat_castle")
+
+[node name="Roof4" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.4, 58.5, -104.6)
+radius = 2.1
+height = 3.0
+sides = 16
+cone = true
+material = SubResource("Mat_roof")
+
+[node name="BigTower" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 55.5, -110)
+use_collision = true
+radius = 3.5
+height = 9.0
+sides = 20
+material = SubResource("Mat_castle")
+
+[node name="FlagPole" type="CSGCylinder3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.9, 61.6, -111.9)
+radius = 0.08
+height = 3.2
+sides = 8
+material = SubResource("Mat_pole")
+
+[node name="Flag" type="CSGBox3D" parent="Castle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.6, 62.7, -111.9)
+size = Vector3(1.4, 0.8, 0.06)
+material = SubResource("Mat_flag")
+
+[node name="TowerCloud" parent="Castle" instance=ExtResource("bouncy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 51, -115.3)
+size = Vector2(3.4, 2.8)
+pip_bounce_speed = 24.0
+
+[node name="MeadowCloud" parent="." instance=ExtResource("bouncy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 45, -100)
+size = Vector2(4.5, 4.5)
+
+[node name="RaceArch" parent="." instance=ExtResource("race_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138, 45, -130)
+race_scene = "res://world/cloud_circuit_race.tscn"
+race_id = "cloud_circuit"
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree1" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124, 45, -94)
+
+[node name="Tree2" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153, 45, -96)
+
+[node name="Tree3" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152, 45, -122)
+
+[node name="Tree4" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122, 45, -120)
+
+[node name="Tree5" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146, 45, -32)
+
+[node name="Tree6" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 45, -98)
+
+[node name="Tree7" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 45, -124)
+
+[node name="Balloons" type="Node3D" parent="."]
+
+[node name="Balloon1" parent="Balloons" instance=ExtResource("balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114, 46.5, -124)
+envelope_color = Color(0.95, 0.35, 0.3, 1)
+stripe_color = Color(1, 0.85, 0.3, 1)
+
+[node name="Balloon2" parent="Balloons" instance=ExtResource("balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.5, 48, -127)
+envelope_color = Color(0.35, 0.6, 0.95, 1)
+stripe_color = Color(1, 1, 1, 1)
+
+[node name="Balloon3" parent="Balloons" instance=ExtResource("balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103, 49.5, -124)
+envelope_color = Color(1, 0.75, 0.2, 1)
+stripe_color = Color(0.9, 0.3, 0.5, 1)
+
+[node name="Balloon4" parent="Balloons" instance=ExtResource("balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.5, 51, -127)
+envelope_color = Color(0.5, 0.85, 0.45, 1)
+stripe_color = Color(1, 0.95, 0.5, 1)
+
+[node name="Balloon5" parent="Balloons" instance=ExtResource("balloon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 52.5, -124)
+envelope_color = Color(0.75, 0.45, 0.95, 1)
+stripe_color = Color(1, 0.7, 0.85, 1)
+
+[node name="Clouds" type="Node3D" parent="."]
+
+[node name="Cloud1" type="Node3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 34, -55)
+
+[node name="A" type="MeshInstance3D" parent="Clouds/Cloud1"]
+transform = Transform3D(3.0, 0, 0, 0, 1.65, 0, 0, 0, 3.0, 0, 0, 0)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="B" type="MeshInstance3D" parent="Clouds/Cloud1"]
+transform = Transform3D(2.2, 0, 0, 0, 1.21, 0, 0, 0, 2.2, 4, -0.5, 1)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="C" type="MeshInstance3D" parent="Clouds/Cloud1"]
+transform = Transform3D(2.0, 0, 0, 0, 1.1, 0, 0, 0, 2.0, -4, -0.6, -0.5)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="D" type="MeshInstance3D" parent="Clouds/Cloud1"]
+transform = Transform3D(1.6, 0, 0, 0, 0.88, 0, 0, 0, 1.6, 1, 0.6, -3)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="Cloud2" type="Node3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 38, -70)
+
+[node name="A" type="MeshInstance3D" parent="Clouds/Cloud2"]
+transform = Transform3D(3.0, 0, 0, 0, 1.65, 0, 0, 0, 3.0, 0, 0, 0)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="B" type="MeshInstance3D" parent="Clouds/Cloud2"]
+transform = Transform3D(2.2, 0, 0, 0, 1.21, 0, 0, 0, 2.2, 4, -0.5, 1)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="C" type="MeshInstance3D" parent="Clouds/Cloud2"]
+transform = Transform3D(2.0, 0, 0, 0, 1.1, 0, 0, 0, 2.0, -4, -0.6, -0.5)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="D" type="MeshInstance3D" parent="Clouds/Cloud2"]
+transform = Transform3D(1.6, 0, 0, 0, 0.88, 0, 0, 0, 1.6, 1, 0.6, -3)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="Cloud3" type="Node3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 30, -165)
+
+[node name="A" type="MeshInstance3D" parent="Clouds/Cloud3"]
+transform = Transform3D(3.0, 0, 0, 0, 1.65, 0, 0, 0, 3.0, 0, 0, 0)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="B" type="MeshInstance3D" parent="Clouds/Cloud3"]
+transform = Transform3D(2.2, 0, 0, 0, 1.21, 0, 0, 0, 2.2, 4, -0.5, 1)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="C" type="MeshInstance3D" parent="Clouds/Cloud3"]
+transform = Transform3D(2.0, 0, 0, 0, 1.1, 0, 0, 0, 2.0, -4, -0.6, -0.5)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="D" type="MeshInstance3D" parent="Clouds/Cloud3"]
+transform = Transform3D(1.6, 0, 0, 0, 0.88, 0, 0, 0, 1.6, 1, 0.6, -3)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="Cloud4" type="Node3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 32, -150)
+
+[node name="A" type="MeshInstance3D" parent="Clouds/Cloud4"]
+transform = Transform3D(3.0, 0, 0, 0, 1.65, 0, 0, 0, 3.0, 0, 0, 0)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="B" type="MeshInstance3D" parent="Clouds/Cloud4"]
+transform = Transform3D(2.2, 0, 0, 0, 1.21, 0, 0, 0, 2.2, 4, -0.5, 1)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="C" type="MeshInstance3D" parent="Clouds/Cloud4"]
+transform = Transform3D(2.0, 0, 0, 0, 1.1, 0, 0, 0, 2.0, -4, -0.6, -0.5)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="D" type="MeshInstance3D" parent="Clouds/Cloud4"]
+transform = Transform3D(1.6, 0, 0, 0, 0.88, 0, 0, 0, 1.6, 1, 0.6, -3)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="Cloud5" type="Node3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 40, -150)
+
+[node name="A" type="MeshInstance3D" parent="Clouds/Cloud5"]
+transform = Transform3D(3.0, 0, 0, 0, 1.65, 0, 0, 0, 3.0, 0, 0, 0)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="B" type="MeshInstance3D" parent="Clouds/Cloud5"]
+transform = Transform3D(2.2, 0, 0, 0, 1.21, 0, 0, 0, 2.2, 4, -0.5, 1)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="C" type="MeshInstance3D" parent="Clouds/Cloud5"]
+transform = Transform3D(2.0, 0, 0, 0, 1.1, 0, 0, 0, 2.0, -4, -0.6, -0.5)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="D" type="MeshInstance3D" parent="Clouds/Cloud5"]
+transform = Transform3D(1.6, 0, 0, 0, 0.88, 0, 0, 0, 1.6, 1, 0.6, -3)
+mesh = SubResource("Mesh_puff")
+material_override = SubResource("Mat_cloud")
+
+[node name="Balls" type="Node3D" parent="."]
+
+[node name="UpTheRainbow" type="Node3D" parent="Balls" node_paths=PackedStringArray("path")]
+script = ExtResource("path_balls")
+path = NodePath("../../RainbowRoad/Line")
+from_offset = 40.0
+to_offset = 300.0
+count = 24
+
+[node name="AroundTheLanding" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138, 46.2, -40)
+script = ExtResource("ball_group")
+shape = 1
+count = 10
+radius = 7.0
+
+[node name="OverTheBridge" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138, 46.2, -58)
+script = ExtResource("ball_group")
+count = 8
+spacing = 3.8
+
+[node name="UpTheBouncyCloud" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 47.5, -100)
+script = ExtResource("ball_group")
+count = 3
+colors = 2
+spacing = 0.01
+rise = 4.5
+
+[node name="RoundTheMeadow" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147, 46.2, -106)
+script = ExtResource("ball_group")
+shape = 1
+count = 8
+radius = 4.5
+
+[node name="OverToTheCastle" type="Node3D" parent="Balls"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 113, 46.2, -110)
+script = ExtResource("ball_group")
+count = 6
+spacing = 3.5
+
+[node name="UpTheRamp" type="Node3D" parent="Balls"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 89, 46.4, -110)
+script = ExtResource("ball_group")
+count = 5
+spacing = 2.8
+rise = 5.0
+
+[node name="RoundTheTower" type="Node3D" parent="Balls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 52.2, -110)
+script = ExtResource("ball_group")
+shape = 1
+count = 8
+radius = 5.2
+
+[node name="Balloon1Ball" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114, 47.7, -124)
+kind = 1
+
+[node name="Balloon2Ball" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108.5, 49.2, -127)
+kind = 1
+
+[node name="Balloon3Ball" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103, 50.7, -124)
+kind = 1
+
+[node name="Balloon4Ball" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.5, 52.2, -127)
+kind = 1
+
+[node name="BalloonRainbow" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 54.2, -124)
+kind = 2
+
+[node name="TowerRainbow" parent="Balls" instance=ExtResource("ball")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 61.8, -110)
+kind = 2
+
+[node name="FallZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 5, -110)
+collision_layer = 0
+collision_mask = 6
+monitorable = false
+script = ExtResource("fall_zone")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallZone"]
+shape = SubResource("Shape_fall")

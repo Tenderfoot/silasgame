@@ -181,6 +181,21 @@ func is_boosting() -> bool:
 	return _boost_timer > 0.0
 
 
+## Throw the kart upward (bouncy clouds), keeping its speed along the ground.
+func launch(up_speed: float) -> void:
+	_ball.linear_velocity.y = maxf(_ball.linear_velocity.y, up_speed)
+
+
+## Fell somewhere it can't come back from: reset to safe ground, or vanish if nobody's driving.
+func fall_out() -> void:
+	if _stowed or _resetting:
+		return
+	if player_controlled:
+		_reset()
+	else:
+		stow()
+
+
 ## Give the kart a speed boost, e.g. from a mini-turbo or a boost pad.
 func boost(duration: float) -> void:
 	_boost_timer = maxf(_boost_timer, duration)
