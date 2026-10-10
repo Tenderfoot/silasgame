@@ -24,6 +24,7 @@ A cartoon 3D platformer / kart racer built in Godot 4.7 (GDScript) by Grant for 
   - Pip Sprocket the raccoon is the hero.
   - Collectibles are **balls**: green and blue worth 1, rainbow worth 10.
   - Zone 1 is **Dino Valley**.
+  - Zone 2 is the **Sky Islands**, with bouncy clouds, hot-air balloons, and a sky castle. No rainbow bridges between islands (the rainbow road up is fine). Pink clouds are bouncy; plain white clouds are just clouds.
 - Every character has only basic movement plus a double jump (no unique abilities for now), and a fixed kart.
 
 ## Workflow Grant likes
