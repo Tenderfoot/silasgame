@@ -19,6 +19,7 @@ A cartoon 3D platformer and kart racer starring Pip Sprocket the raccoon, built 
 |---|---|
 | `player/` | Pip's on-foot controller, camera, and scenes |
 | `kart/` | Kart controller, camera, and scenes |
+| `race/` | Race rules, AI racers and their autopilot, race HUD, and the racers' models |
 | `world/` | Hub, zones, race tracks, and level pieces (`world/props/` has gates, trees, plates, cages) |
 | `ui/` | Menus and HUD |
 | `collectibles/` | Balls and anything else you can pick up |
@@ -32,13 +33,14 @@ Scenes (`.tscn`) and their scripts (`.gd`) live together in feature folders. Bin
 ## Test scenes
 
 - `world/overworld.tscn` (main scene, F5): the hub and Dino Valley, with balls to collect
+- `world/dino_loop_race.tscn` (open it, then F6): the Dino Loop race on its own (in the game, drive through the chequered arch at the end of the Dino Valley road)
 - `world/playground.tscn` (open it, then F6): walk, summon the kart, and drive between the jump course and the kart track
 - `world/test_level.tscn` (open it, then F6): Pip on foot only
 - `world/kart_test.tscn` (open it, then F6): the kart only, on its test track
 
 ## Scripted playtests
 
-Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). Run one headless from the project folder:
+Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). `race_test` drives whole races with Pip on autopilot at different speeds; run it with `--fixed-fps 60` and it finishes in about 30 seconds. Run one headless from the project folder:
 
 ```bash
 godot --headless --path . res://tests/kart_drive_test.tscn
@@ -59,7 +61,7 @@ godot --headless --path . res://tests/kart_drive_test.tscn
 
 ## Saved progress
 
-Balls collected and gates opened are saved automatically to `%APPDATA%\Godot\app_userdata\Silas Game\save.json`. To start fresh, run the game once with `--reset-save`:
+Balls collected, gates opened, and race trophies are saved automatically to `%APPDATA%\Godot\app_userdata\Silas Game\save.json`. To start fresh, run the game once with `--reset-save`:
 
 ```bash
 godot --path . -- --reset-save

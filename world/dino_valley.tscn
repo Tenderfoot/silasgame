@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://world/props/tree.tscn" id="tree"]
 [ext_resource type="PackedScene" path="res://world/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://world/props/cage.tscn" id="cage"]
+[ext_resource type="PackedScene" path="res://world/props/race_arch.tscn" id="race_arch"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_eye"]
 albedo_color = Color(0.08, 0.08, 0.1, 1)
@@ -111,8 +112,8 @@ size = Vector3(84, 1, 162)
 material = SubResource("Mat_grass")
 
 [node name="Road" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -71)
-size = Vector3(6, 0.04, 60)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -78.5)
+size = Vector3(6, 0.04, 75)
 material = SubResource("Mat_road")
 
 [node name="Walls" type="Node3D" parent="."]
@@ -311,6 +312,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -175)
 
 [node name="Cage" parent="." instance=ExtResource("cage")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -190)
+
+[node name="RaceArch" parent="." instance=ExtResource("race_arch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -116)
+race_scene = "res://world/dino_loop_race.tscn"
+race_id = "dino_loop"
 
 [node name="Trees" type="Node3D" parent="."]
 

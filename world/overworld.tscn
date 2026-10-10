@@ -5,8 +5,10 @@
 [ext_resource type="PackedScene" path="res://world/hub.tscn" id="3_hub"]
 [ext_resource type="PackedScene" path="res://world/dino_valley.tscn" id="4_valley"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="5_hud"]
+[ext_resource type="Script" path="res://world/overworld.gd" id="6_script"]
 
 [node name="Overworld" type="Node3D"]
+script = ExtResource("6_script")
 
 [node name="SkyAndSun" parent="." instance=ExtResource("1_sky")]
 

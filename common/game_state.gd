@@ -1,5 +1,5 @@
 extends Node
-## Autoload (GameState): the player's progress (balls collected, gates opened), saved to disk.
+## Autoload (GameState): the player's progress (balls collected, gates opened, trophies won), saved to disk.
 ## Start the game with `-- --reset-save` on the command line to wipe progress.
 
 signal balls_changed(total: int)
@@ -14,6 +14,7 @@ var total_balls := 0
 
 var _collected := {}  # ball id -> value
 var _opened_gates := {}  # gate id -> true
+var _trophies := {}  # race id -> true
 
 
 func _ready() -> void:
@@ -45,9 +46,19 @@ func open_gate(gate_id: String) -> void:
 	save_progress()
 
 
+func has_trophy(race_id: String) -> bool:
+	return _trophies.has(race_id)
+
+
+func award_trophy(race_id: String) -> void:
+	_trophies[race_id] = true
+	save_progress()
+
+
 func reset_progress() -> void:
 	_collected.clear()
 	_opened_gates.clear()
+	_trophies.clear()
 	total_balls = 0
 	balls_changed.emit(total_balls)
 	save_progress()
@@ -60,7 +71,7 @@ func save_progress() -> void:
 	if file == null:
 		push_warning("Couldn't save progress: %s" % error_string(FileAccess.get_open_error()))
 		return
-	file.store_string(JSON.stringify({"version": 1, "collected": _collected, "opened_gates": _opened_gates}))
+	file.store_string(JSON.stringify({"version": 1, "collected": _collected, "opened_gates": _opened_gates, "trophies": _trophies}))
 
 
 func load_progress() -> void:
@@ -72,8 +83,10 @@ func load_progress() -> void:
 		return
 	var collected: Variant = data.get("collected", {})
 	var opened: Variant = data.get("opened_gates", {})
+	var trophies: Variant = data.get("trophies", {})
 	_collected = collected if collected is Dictionary else {}
 	_opened_gates = opened if opened is Dictionary else {}
+	_trophies = trophies if trophies is Dictionary else {}
 	total_balls = 0
 	for value: Variant in _collected.values():
 		total_balls += int(value)

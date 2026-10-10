@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 ScreenFader="*res://common/screen_fader.gd"
 GameState="*res://common/game_state.gd"
+Travel="*res://common/travel.gd"
 
 [display]
 

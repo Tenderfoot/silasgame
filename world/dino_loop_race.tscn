@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://race/race.gd" id="1_race"]
+[ext_resource type="PackedScene" path="res://world/sky_and_sun.tscn" id="2_sky"]
+[ext_resource type="PackedScene" path="res://world/dino_loop_track.tscn" id="3_track"]
+[ext_resource type="PackedScene" path="res://player/pip.tscn" id="4_pip"]
+[ext_resource type="Script" path="res://race/ai_racer.gd" id="5_ai"]
+[ext_resource type="PackedScene" path="res://race/racers/bramble.tscn" id="6_bramble"]
+[ext_resource type="PackedScene" path="res://race/racers/zip.tscn" id="7_zip"]
+[ext_resource type="PackedScene" path="res://race/racers/hopper.tscn" id="8_hopper"]
+[ext_resource type="Script" path="res://race/race_hud.gd" id="9_hud"]
+
+[node name="DinoLoopRace" type="Node3D" node_paths=PackedStringArray("line")]
+script = ExtResource("1_race")
+race_id = "dino_loop"
+line = NodePath("Track/RacingLine")
+
+[node name="SkyAndSun" parent="." instance=ExtResource("2_sky")]
+
+[node name="Track" parent="." instance=ExtResource("3_track")]
+
+[node name="Racers" type="Node3D" parent="."]
+
+[node name="Bramble" type="Node3D" parent="Racers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 8)
+script = ExtResource("5_ai")
+racer_name = "Bramble"
+driver_scene = ExtResource("6_bramble")
+kart_color = Color(0.38, 0.6, 0.3, 1)
+base_speed = 18.5
+lane = -2.0
+
+[node name="Zip" type="Node3D" parent="Racers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 13)
+script = ExtResource("5_ai")
+racer_name = "Zip"
+driver_scene = ExtResource("7_zip")
+kart_color = Color(0.75, 0.3, 0.85, 1)
+base_speed = 18.0
+lane = 2.0
+
+[node name="Hopper" type="Node3D" parent="Racers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 18)
+script = ExtResource("5_ai")
+racer_name = "Hopper"
+driver_scene = ExtResource("8_hopper")
+kart_color = Color(0.25, 0.55, 0.95, 1)
+base_speed = 17.0
+lane = 0.0
+
+[node name="Pip" parent="." instance=ExtResource("4_pip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.05, 23)
+stay_in_kart = true
+
+[node name="RaceHUD" type="CanvasLayer" parent="."]
+script = ExtResource("9_hud")

@@ -97,11 +97,12 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 **Done when:** Silas can explore and collect for about 10 minutes.
 
 ### Milestone 5: First race
-- [ ] Race track with checkpoints and lap counting
-- [ ] 3 AI racers following paths
-- [ ] Countdown, positions, and a results screen
-- [ ] Gentle rubber-banding
-- [ ] Race entrance in the zone, and a return to the world afterward
+- [x] Race track with checkpoints and lap counting (Dino Loop: one racing line drives the road, walls, AI, and lap tracking)
+- [x] 3 AI racers following paths (Bramble, Zip, and Hopper)
+- [x] Countdown, positions, and a results screen
+- [x] Gentle rubber-banding
+- [x] Race entrance in the zone, and a return to the world afterward (chequered arch in Dino Valley; trophy in the hub)
+- [ ] Playtest with Silas and tune
 
 **Done when:** a full race runs from start to finish and is winnable by a kid.
 

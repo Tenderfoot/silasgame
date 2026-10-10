@@ -1,0 +1,287 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://common/greybox.gdshader" id="greybox"]
+[ext_resource type="Shader" path="res://common/checker.gdshader" id="checker"]
+[ext_resource type="Curve3D" path="res://world/dino_loop_line.tres" id="line"]
+[ext_resource type="PackedScene" path="res://world/props/tree.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://world/props/boost_pad.tscn" id="boost"]
+
+[sub_resource type="ShaderMaterial" id="Mat_checker"]
+render_priority = 0
+shader = ExtResource("checker")
+shader_parameter/square_size = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_post"]
+albedo_color = Color(0.9, 0.25, 0.2, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_volcano"]
+albedo_color = Color(0.45, 0.33, 0.3, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_lava"]
+shading_mode = 0
+albedo_color = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_volcano"]
+top_radius = 12.0
+bottom_radius = 70.0
+height = 55.0
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_lava"]
+top_radius = 10.0
+bottom_radius = 10.0
+height = 0.5
+radial_segments = 24
+
+[sub_resource type="ShaderMaterial" id="Mat_grass"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.55, 0.7, 0.35, 1)
+shader_parameter/line_color = Color(0.45, 0.6, 0.28, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_road"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.8, 0.68, 0.48, 1)
+shader_parameter/line_color = Color(0.7, 0.58, 0.4, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_wall"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.92, 0.42, 0.32, 1)
+shader_parameter/line_color = Color(0.8, 0.33, 0.25, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_bone"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.95, 0.93, 0.85, 1)
+shader_parameter/line_color = Color(0.85, 0.83, 0.75, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_egg"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.96, 0.93, 0.82, 1)
+shader_parameter/line_color = Color(0.85, 0.8, 0.65, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_nest"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.6, 0.45, 0.3, 1)
+shader_parameter/line_color = Color(0.5, 0.36, 0.22, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[node name="DinoLoopTrack" type="Node3D"]
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, -0.55, 0)
+use_collision = true
+size = Vector3(440, 1, 440)
+material = SubResource("Mat_grass")
+
+[node name="RacingLine" type="Path3D" parent="."]
+curve = ExtResource("line")
+
+[node name="Road" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(-7, -6, -7, 0, 7, 0, 7, -6)
+mode = 2
+path_node = NodePath("../RacingLine")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_road")
+
+[node name="WallLeft" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(-7.8, -1, -7.8, 1, -7, 1, -7, -1)
+mode = 2
+path_node = NodePath("../RacingLine")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_wall")
+
+[node name="WallRight" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(7, -1, 7, 1, 7.8, 1, 7.8, -1)
+mode = 2
+path_node = NodePath("../RacingLine")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_wall")
+
+[node name="StartFinish" type="Node3D" parent="."]
+
+[node name="Line" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+size = Vector3(14, 0.04, 1.6)
+material = SubResource("Mat_checker")
+
+[node name="PostLeft" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 3.5, 0)
+use_collision = true
+size = Vector3(0.8, 7, 0.8)
+material = SubResource("Mat_post")
+
+[node name="PostRight" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 3.5, 0)
+use_collision = true
+size = Vector3(0.8, 7, 0.8)
+material = SubResource("Mat_post")
+
+[node name="Banner" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 0)
+size = Vector3(19.2, 1.6, 0.5)
+material = SubResource("Mat_checker")
+
+[node name="BoostPads" type="Node3D" parent="."]
+
+[node name="Straight" parent="BoostPads" instance=ExtResource("boost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+
+[node name="BackStretch" parent="BoostPads" instance=ExtResource("boost")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 83.8, 0, 12)
+
+[node name="RibArches" type="Node3D" parent="."]
+
+[node name="Arch-38" type="CSGTorus3D" parent="RibArches"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -38)
+use_collision = true
+inner_radius = 9.0
+outer_radius = 10.2
+sides = 24
+ring_sides = 8
+material = SubResource("Mat_bone")
+
+[node name="Arch-46" type="CSGTorus3D" parent="RibArches"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -46)
+use_collision = true
+inner_radius = 9.0
+outer_radius = 10.2
+sides = 24
+ring_sides = 8
+material = SubResource("Mat_bone")
+
+[node name="Arch-54" type="CSGTorus3D" parent="RibArches"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -54)
+use_collision = true
+inner_radius = 9.0
+outer_radius = 10.2
+sides = 24
+ring_sides = 8
+material = SubResource("Mat_bone")
+
+[node name="Nest" type="Node3D" parent="."]
+
+[node name="Rim" type="CSGTorus3D" parent="Nest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, -45)
+use_collision = true
+inner_radius = 3.0
+outer_radius = 4.5
+sides = 20
+ring_sides = 8
+material = SubResource("Mat_nest")
+
+[node name="Egg1" type="CSGSphere3D" parent="Nest"]
+transform = Transform3D(1, 0, 0, 0, 1.35, 0, 0, 0, 1, 43.5, 1.9, -45)
+use_collision = true
+radius = 1.4
+material = SubResource("Mat_egg")
+
+[node name="Egg2" type="CSGSphere3D" parent="Nest"]
+transform = Transform3D(1, 0, 0, 0, 1.35, 0, 0, 0, 1, 41, 1.9, -43.5)
+use_collision = true
+radius = 1.4
+material = SubResource("Mat_egg")
+
+[node name="Egg3" type="CSGSphere3D" parent="Nest"]
+transform = Transform3D(1, 0, 0, 0, 1.35, 0, 0, 0, 1, 41, 1.9, -46.5)
+use_collision = true
+radius = 1.4
+material = SubResource("Mat_egg")
+
+[node name="Volcano" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 27.5, -170)
+mesh = SubResource("Mesh_volcano")
+material_override = SubResource("Mat_volcano")
+
+[node name="Lava" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 55, -170)
+mesh = SubResource("Mesh_lava")
+material_override = SubResource("Mat_lava")
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree1" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -60)
+
+[node name="Tree2" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 0, -75)
+
+[node name="Tree3" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 0, -30)
+
+[node name="Tree4" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 10)
+
+[node name="Tree5" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 15)
+
+[node name="Tree6" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 45)
+
+[node name="Tree7" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -30)
+
+[node name="Tree8" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 20)
+
+[node name="Tree9" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 75)
+
+[node name="Tree10" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105, 0, -60)
+
+[node name="Tree11" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 0, 0)
+
+[node name="Tree12" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 50)
+
+[node name="Tree13" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -130)
+
+[node name="Tree14" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -95)
+
+[node name="Tree15" parent="Trees" instance=ExtResource("tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 105)

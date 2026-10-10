@@ -141,7 +141,7 @@ script = ExtResource("1_kart")
 [node name="Ball" type="RigidBody3D" parent="."]
 top_level = true
 collision_layer = 4
-collision_mask = 1
+collision_mask = 5
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
