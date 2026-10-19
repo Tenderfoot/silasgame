@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/bouncy_cloud.gd" id="1_script"]
+
+[node name="BouncyCloud" type="Area3D"]
+collision_layer = 0
+collision_mask = 6
+monitorable = false
+script = ExtResource("1_script")

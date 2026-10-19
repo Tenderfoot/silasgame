@@ -58,6 +58,15 @@ const SPARK_COLORS: Array[Color] = [Color(1, 1, 1), Color(0.3, 0.6, 1.0), Color(
 			if not value:
 				_clear_drive_state()
 
+## Ignore the controls, e.g. during a race countdown. The kart still coasts and can be bumped.
+var controls_locked := false
+## Drive from the autopilot_* values below instead of the controller (AI racers, or Pip after a race).
+var autopilot := false
+## Autopilot steering, from -1 (full right) to 1 (full left).
+var autopilot_steer := 0.0
+var autopilot_throttle := 0.0
+var autopilot_drift := false
+
 ## Which way the kart points, in radians around the Y axis (0 = facing -Z).
 var heading := 0.0
 
@@ -126,7 +135,8 @@ func summon(at: Vector3, new_heading: float, velocity: Vector3, fallback_safe_po
 	_stowed = false
 	visible = true
 	_ball.freeze = false
-	_ball_shape.disabled = false
+	# Deferred like stow(), so a stow and summon in the same frame land in the right order.
+	_ball_shape.set_deferred("disabled", false)
 	_clear_drive_state()
 	_ball.global_position = at + Vector3.UP * BALL_RADIUS
 	_ball.linear_velocity = velocity
@@ -171,6 +181,21 @@ func is_boosting() -> bool:
 	return _boost_timer > 0.0
 
 
+## Throw the kart upward (bouncy clouds), keeping its speed along the ground.
+func launch(up_speed: float) -> void:
+	_ball.linear_velocity.y = maxf(_ball.linear_velocity.y, up_speed)
+
+
+## Fell somewhere it can't come back from: reset to safe ground, or vanish if nobody's driving.
+func fall_out() -> void:
+	if _stowed or _resetting:
+		return
+	if player_controlled:
+		_reset()
+	else:
+		stow()
+
+
 ## Give the kart a speed boost, e.g. from a mini-turbo or a boost pad.
 func boost(duration: float) -> void:
 	_boost_timer = maxf(_boost_timer, duration)
@@ -185,12 +210,20 @@ func _physics_process(delta: float) -> void:
 		normal = _ground_ray.get_collision_normal()
 
 	var can_drive := _can_drive()
-	_steer = Input.get_axis("move_right", "move_left") if can_drive else 0.0
-	var throttle := Input.get_action_strength("kart_accelerate") if can_drive else 0.0
-	var braking := Input.get_action_strength("kart_brake") if can_drive else 0.0
-	if can_drive and (absf(_steer) > 0.3 or throttle > 0.1 or braking > 0.1 or Input.is_action_pressed("kart_drift")):
+	var from_controller := can_drive and not autopilot
+	var throttle := 0.0
+	var braking := 0.0
+	_steer = 0.0
+	if can_drive and autopilot:
+		_steer = clampf(autopilot_steer, -1.0, 1.0)
+		throttle = clampf(autopilot_throttle, 0.0, 1.0)
+	elif from_controller:
+		_steer = Input.get_axis("move_right", "move_left")
+		throttle = Input.get_action_strength("kart_accelerate")
+		braking = Input.get_action_strength("kart_brake")
+	if from_controller and (absf(_steer) > 0.3 or throttle > 0.1 or braking > 0.1 or Input.is_action_pressed("kart_drift")):
 		_auto_accelerate_armed = true
-	if auto_accelerate and _auto_accelerate_armed and braking < 0.1 and can_drive:
+	if auto_accelerate and _auto_accelerate_armed and braking < 0.1 and from_controller:
 		throttle = 1.0
 
 	_update_drift(delta)
@@ -206,12 +239,13 @@ func _physics_process(delta: float) -> void:
 		# A parked kart that falls out of the world just waits to be summoned again.
 		if _ball.global_position.y < kill_height:
 			stow()
-	elif not _resetting and (_ball.global_position.y < kill_height or Input.is_action_just_pressed("kart_reset")):
+	elif not _resetting and (_ball.global_position.y < kill_height
+			or (from_controller and Input.is_action_just_pressed("kart_reset"))):
 		_reset()
 
 
 func _can_drive() -> bool:
-	return player_controlled and not _resetting
+	return player_controlled and not _resetting and not controls_locked
 
 
 func _clear_drive_state() -> void:
@@ -271,7 +305,8 @@ func _drive(delta: float, normal: Vector3, throttle: float, braking: float) -> v
 
 ## Hold drift while steering to slide; the longer the drift, the bigger the boost on release.
 func _update_drift(delta: float) -> void:
-	var held := Input.is_action_pressed("kart_drift") and _can_drive()
+	var wants_drift := autopilot_drift if autopilot else Input.is_action_pressed("kart_drift")
+	var held := wants_drift and _can_drive()
 	var speed := get_speed()
 	if not _drifting:
 		if held and _grounded and absf(_steer) > 0.3 and speed > drift_min_speed:
@@ -382,7 +417,26 @@ func _update_safe_position(delta: float) -> void:
 	_safe_heading = heading
 
 
+## Move the kart to `at` (ground level) facing `new_heading`, stopped. Used for resets and to
+## put a stuck AI racer back on the track.
+func place(at: Vector3, new_heading: float) -> void:
+	_clear_drive_state()
+	_ball.global_position = at + Vector3.UP * (BALL_RADIUS + 0.2)
+	_ball.linear_velocity = Vector3.ZERO
+	heading = new_heading
+	_visual_up = Vector3.UP
+	_ball.reset_physics_interpolation()
+	_update_visuals(0.0)
+	reset_physics_interpolation()
+	_camera_rig.snap_to_target()
+
+
 func _reset() -> void:
+	# The screen fade is only for the player; a self-driving kart just pops back.
+	if autopilot:
+		_teleport_to_safe_position()
+		_poof.restart()
+		return
 	_resetting = true
 	await ScreenFader.fade_through(_teleport_to_safe_position)
 	_resetting = false

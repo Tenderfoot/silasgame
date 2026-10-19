@@ -17,6 +17,8 @@ enum Mode { ON_FOOT, DRIVING }
 ## Share of the kart's speed Pip keeps when hopping out.
 @export_range(0.0, 1.0) var hop_out_momentum := 0.6
 @export var camera_blend_time := 0.3
+## Races: start in the kart and stay in it (the hop button does nothing).
+@export var stay_in_kart := false
 
 const KART_CLEARANCE := Vector3(1.2, 1.0, 2.0)
 const PIP_CLEARANCE_RADIUS := 0.35
@@ -37,15 +39,28 @@ var _blend_progress := 1.0
 func _ready() -> void:
 	kart.stow()
 	_camera.make_current()
+	if stay_in_kart:
+		start_driving_at(player.global_position, global_rotation.y)
 
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("kart_toggle") and not _switching:
+	if Input.is_action_just_pressed("kart_toggle") and not _switching and not stay_in_kart:
 		if mode == Mode.ON_FOOT:
 			_try_enter_kart()
 		else:
 			_exit_kart()
 	_update_camera(delta)
+
+
+## Put Pip straight into his kart at `at` (ground level), facing `yaw`, with no hop or camera blend.
+## Used when arriving from a race, and at the start of one.
+func start_driving_at(at: Vector3, yaw: float) -> void:
+	player.global_position = at
+	player.reset_physics_interpolation()
+	kart.summon(at, yaw, Vector3.ZERO, at)
+	_start_driving()
+	_blend_progress = 1.0
+	_update_camera(0.0)
 
 
 func _try_enter_kart() -> void:

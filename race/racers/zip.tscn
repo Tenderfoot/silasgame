@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="feathers"]
+albedo_color = Color(0.15, 0.7, 0.62, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="ruby"]
+albedo_color = Color(0.92, 0.2, 0.38, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.1, 0.1, 0.12, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="wing"]
+albedo_color = Color(0.25, 0.5, 0.75, 1)
+roughness = 0.85
+
+[sub_resource type="CapsuleMesh" id="body"]
+radius = 0.3
+height = 0.95
+
+[sub_resource type="SphereMesh" id="throat"]
+radius = 0.2
+height = 0.36
+
+[sub_resource type="SphereMesh" id="head"]
+radius = 0.25
+height = 0.48
+
+[sub_resource type="CylinderMesh" id="beak"]
+top_radius = 0.0
+bottom_radius = 0.04
+height = 0.55
+
+[sub_resource type="SphereMesh" id="eye"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="BoxMesh" id="wing"]
+size = Vector3(0.06, 0.5, 0.32)
+
+[node name="ZipModel" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+layers = 2
+mesh = SubResource("body")
+material_override = SubResource("feathers")
+
+[node name="Throat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.17)
+layers = 2
+mesh = SubResource("throat")
+material_override = SubResource("ruby")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.05)
+layers = 2
+mesh = SubResource("head")
+material_override = SubResource("feathers")
+
+[node name="Beak" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1.03, -0.52)
+layers = 2
+mesh = SubResource("beak")
+material_override = SubResource("dark")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 1.12, -0.22)
+layers = 2
+mesh = SubResource("eye")
+material_override = SubResource("dark")
+
+[node name="EyeRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 1.12, -0.22)
+layers = 2
+mesh = SubResource("eye")
+material_override = SubResource("dark")
+
+[node name="WingLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94, 0.342, 0, -0.342, 0.94, 0, 0, 0, 1, -0.38, 0.72, 0.1)
+layers = 2
+mesh = SubResource("wing")
+material_override = SubResource("wing")
+
+[node name="WingRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94, -0.342, 0, 0.342, 0.94, 0, 0, 0, 1, 0.38, 0.72, 0.1)
+layers = 2
+mesh = SubResource("wing")
+material_override = SubResource("wing")

@@ -97,13 +97,26 @@ Each milestone ends with something playable. Everything uses greybox (plain shap
 **Done when:** Silas can explore and collect for about 10 minutes.
 
 ### Milestone 5: First race
-- [ ] Race track with checkpoints and lap counting
-- [ ] 3 AI racers following paths
-- [ ] Countdown, positions, and a results screen
-- [ ] Gentle rubber-banding
-- [ ] Race entrance in the zone, and a return to the world afterward
+- [x] Race track with checkpoints and lap counting (Dino Loop: one racing line drives the road, walls, AI, and lap tracking)
+- [x] 3 AI racers following paths (Bramble, Zip, and Hopper)
+- [x] Countdown, positions, and a results screen
+- [x] Gentle rubber-banding
+- [x] Race entrance in the zone, and a return to the world afterward (chequered arch in Dino Valley; trophy in the hub)
+- [ ] Playtest with Silas and tune
 
 **Done when:** a full race runs from start to finish and is winnable by a kid.
+
+### Milestone 5b: Sky Islands
+- [x] A rainbow road spiralling up from the hub's east gate (opens with 50 balls) to floating islands
+- [x] Islands joined by cloud bridges: the Landing, the Meadow, and the Castle
+- [x] Bouncy clouds that launch Pip and the kart (pink means bouncy)
+- [x] Hot-air balloons to hop between, with a rainbow ball on the last one
+- [x] A sky castle with a rainbow ball on top of the tallest tower (reached with a bouncy cloud)
+- [x] Cloud Circuit race: open edges with no rails, gold edge lines, and a bouncy-cloud strip across the start straight
+- [x] Falling off the islands fades you straight back to safe ground
+- [ ] Playtest with Silas and tune
+
+**Done when:** Silas can get up to the sky, explore it, and win the Cloud Circuit.
 
 ### Milestone 6: Look and feel
 - [ ] Toon shader and outlines

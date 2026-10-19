@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="skin"]
+albedo_color = Color(0.4, 0.8, 0.25, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="belly"]
+albedo_color = Color(0.95, 0.93, 0.6, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.97, 0.97, 0.95, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.1, 0.1, 0.12, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="body"]
+radius = 0.45
+height = 0.8
+
+[sub_resource type="SphereMesh" id="head"]
+radius = 0.38
+height = 0.56
+
+[sub_resource type="SphereMesh" id="belly"]
+radius = 0.3
+height = 0.5
+
+[sub_resource type="SphereMesh" id="eye"]
+radius = 0.13
+height = 0.26
+
+[sub_resource type="SphereMesh" id="pupil"]
+radius = 0.06
+height = 0.12
+
+[sub_resource type="BoxMesh" id="mouth"]
+size = Vector3(0.4, 0.03, 0.04)
+
+[node name="HopperModel" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+layers = 2
+mesh = SubResource("body")
+material_override = SubResource("skin")
+
+[node name="Belly" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.2)
+layers = 2
+mesh = SubResource("belly")
+material_override = SubResource("belly")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, -0.08)
+layers = 2
+mesh = SubResource("head")
+material_override = SubResource("skin")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 1.1, -0.14)
+layers = 2
+mesh = SubResource("eye")
+material_override = SubResource("white")
+
+[node name="EyeRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 1.1, -0.14)
+layers = 2
+mesh = SubResource("eye")
+material_override = SubResource("white")
+
+[node name="PupilLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 1.12, -0.26)
+layers = 2
+mesh = SubResource("pupil")
+material_override = SubResource("dark")
+
+[node name="PupilRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 1.12, -0.26)
+layers = 2
+mesh = SubResource("pupil")
+material_override = SubResource("dark")
+
+[node name="Mouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.42)
+layers = 2
+mesh = SubResource("mouth")
+material_override = SubResource("dark")

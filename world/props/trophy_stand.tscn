@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/trophy_stand.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://world/props/trophy_cup.tscn" id="2_cup"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+albedo_color = Color(0.85, 0.82, 0.75, 1)
+roughness = 0.9
+
+[node name="TrophyStand" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Pedestal" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+use_collision = true
+radius = 0.9
+height = 1.2
+sides = 16
+material = SubResource("StandardMaterial3D_stone")
+
+[node name="Cup" parent="." instance=ExtResource("2_cup")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 1.2, 0)

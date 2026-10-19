@@ -5,8 +5,11 @@
 [ext_resource type="PackedScene" path="res://world/hub.tscn" id="3_hub"]
 [ext_resource type="PackedScene" path="res://world/dino_valley.tscn" id="4_valley"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="5_hud"]
+[ext_resource type="Script" path="res://world/overworld.gd" id="6_script"]
+[ext_resource type="PackedScene" path="res://world/sky_islands.tscn" id="7_sky"]
 
 [node name="Overworld" type="Node3D"]
+script = ExtResource("6_script")
 
 [node name="SkyAndSun" parent="." instance=ExtResource("1_sky")]
 
@@ -16,5 +19,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 20)
 [node name="Hub" parent="." instance=ExtResource("3_hub")]
 
 [node name="DinoValley" parent="." instance=ExtResource("4_valley")]
+
+[node name="SkyIslands" parent="." instance=ExtResource("7_sky")]
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]

@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(1, 0.78, 0.2, 1)
+metallic = 0.8
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.35, 0.25, 0.05, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bowl"]
+material = SubResource("StandardMaterial3D_gold")
+top_radius = 0.5
+bottom_radius = 0.22
+height = 0.6
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stem"]
+material = SubResource("StandardMaterial3D_gold")
+top_radius = 0.07
+bottom_radius = 0.1
+height = 0.3
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+material = SubResource("StandardMaterial3D_gold")
+top_radius = 0.28
+bottom_radius = 0.32
+height = 0.12
+radial_segments = 16
+
+[sub_resource type="TorusMesh" id="TorusMesh_handle"]
+material = SubResource("StandardMaterial3D_gold")
+inner_radius = 0.12
+outer_radius = 0.2
+rings = 12
+ring_segments = 8
+
+[node name="TrophyCup" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("CylinderMesh_base")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+mesh = SubResource("CylinderMesh_stem")
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("CylinderMesh_bowl")
+
+[node name="HandleLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.45, 0.75, 0)
+mesh = SubResource("TorusMesh_handle")
+
+[node name="HandleRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.45, 0.75, 0)
+mesh = SubResource("TorusMesh_handle")
