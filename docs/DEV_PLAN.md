@@ -130,6 +130,19 @@ Each milestone ends with something playable. Everything uses the greybox look (p
 
 **Done when:** Silas can explore the bedroom, ride the train, and win the Toy Track.
 
+### Milestone 5d: Pixel Land
+- [x] A video-game world through the hub's south gate (opens with 220 balls): an arcade lobby, then walk into the screen of a giant arcade cabinet
+- [x] Gold bump blocks: jump up into them from underneath to pop out a ball (one holds a rainbow ball)
+- [x] A stepped pixel pyramid with a rainbow ball on top
+- [x] A ferry platform across a pixel pool to an island with a rainbow ball (falling in fades you back)
+- [x] A lift up to a high platform
+- [x] A giant game controller: stand on its red button and stairs rise out of the ground to a rainbow ball
+- [x] Pixel trees and clouds, a kart ramp and boost pads on the road
+- [x] Pixel Circuit race: a neon grid track with pink rails, a brick tunnel and a hill
+- [ ] Playtest with Silas and tune
+
+**Done when:** Silas can get into the game world, pop the blocks, and win the Pixel Circuit.
+
 ### Milestone 6: Feel
 - [ ] Particles (dust, drift sparks, boost flames, collectible sparkles)
 - [ ] Sound effects and music

@@ -174,6 +174,7 @@ func _run() -> void:
 		"dino_loop": ["Hub/DinoLoopTrophy", "DinoValley/RaceArch"],
 		"cloud_circuit": ["Hub/CloudCircuitTrophy", "SkyIslands/RaceArch"],
 		"toy_track": ["Hub/ToyTrackTrophy", "ToyRoom/RaceArch"],
+		"pixel_circuit": ["Hub/PixelCircuitTrophy", "PixelLand/RaceArch"],
 	}
 	var stand_path: String = places[race_id][0]
 	var arch_path: String = places[race_id][1]

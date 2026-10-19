@@ -190,9 +190,10 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -41, 0, 0)
 required_balls = 150
 gate_id = "hub_to_toy_room"
 
-[node name="ComingSoonSouth" parent="Gates" instance=ExtResource("gate")]
+[node name="ToPixelLand" parent="Gates" instance=ExtResource("gate")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 41)
-required_balls = 0
+required_balls = 220
+gate_id = "hub_to_pixel_land"
 
 [node name="Lookout" type="Node3D" parent="."]
 
@@ -243,6 +244,10 @@ race_id = "cloud_circuit"
 [node name="ToyTrackTrophy" parent="." instance=ExtResource("trophy_stand")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 12)
 race_id = "toy_track"
+
+[node name="PixelCircuitTrophy" parent="." instance=ExtResource("trophy_stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 12)
+race_id = "pixel_circuit"
 
 [node name="Trees" type="Node3D" parent="."]
 

@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/bump_block.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://collectibles/ball.tscn" id="2_ball"]
+
+[sub_resource type="BoxShape3D" id="Shape_block"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_underside"]
+size = Vector3(1.7, 0.5, 1.7)
+
+[sub_resource type="BoxMesh" id="Mesh_block"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(1.0, 0.78, 0.2, 1)
+emission_enabled = true
+emission = Color(0.55, 0.4, 0.05, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="Mesh_icon"]
+top_radius = 0.45
+bottom_radius = 0.45
+height = 0.04
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="Mat_icon"]
+albedo_color = Color(1, 1, 1, 1)
+emission_enabled = true
+emission = Color(0.6, 0.6, 0.6, 1)
+
+[node name="BumpBlock" type="StaticBody3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_block")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_block")
+material_override = SubResource("Mat_gold")
+
+[node name="IconN" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -1.02)
+mesh = SubResource("Mesh_icon")
+material_override = SubResource("Mat_icon")
+
+[node name="IconS" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 1.02)
+mesh = SubResource("Mesh_icon")
+material_override = SubResource("Mat_icon")
+
+[node name="IconE" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.02, 0, 0)
+mesh = SubResource("Mesh_icon")
+material_override = SubResource("Mat_icon")
+
+[node name="IconW" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -1.02, 0, 0)
+mesh = SubResource("Mesh_icon")
+material_override = SubResource("Mat_icon")
+
+[node name="IconUnder" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.02, 0)
+mesh = SubResource("Mesh_icon")
+material_override = SubResource("Mat_icon")
+
+[node name="Underside" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Underside"]
+shape = SubResource("Shape_underside")
+
+[node name="Ball" parent="." instance=ExtResource("2_ball")]
+kind = 1
