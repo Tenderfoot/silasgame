@@ -1,0 +1,392 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://common/greybox.gdshader" id="greybox"]
+[ext_resource type="Shader" path="res://common/checker.gdshader" id="checker"]
+[ext_resource type="Curve3D" path="res://world/toy_track_line.tres" id="line"]
+[ext_resource type="Curve3D" path="res://world/toy_train_line.tres" id="train_line"]
+[ext_resource type="PackedScene" path="res://world/props/boost_pad.tscn" id="boost"]
+[ext_resource type="Script" path="res://world/props/block_stack.gd" id="block_stack"]
+[ext_resource type="Script" path="res://world/props/book_pile.gd" id="book_pile"]
+[ext_resource type="Script" path="res://world/props/toy_train.gd" id="toy_train"]
+
+[sub_resource type="ShaderMaterial" id="Mat_checker"]
+render_priority = 0
+shader = ExtResource("checker")
+shader_parameter/square_size = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_post"]
+albedo_color = Color(0.25, 0.5, 0.92, 1)
+roughness = 0.7
+
+[sub_resource type="ShaderMaterial" id="Mat_floor"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.78, 0.58, 0.38, 1)
+shader_parameter/line_color = Color(0.66, 0.47, 0.29, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_wall"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.66, 0.8, 0.93, 1)
+shader_parameter/line_color = Color(0.58, 0.72, 0.87, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_road"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(1.0, 0.55, 0.15, 1)
+shader_parameter/line_color = Color(0.9, 0.46, 0.1, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_rail"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.95, 0.3, 0.12, 1)
+shader_parameter/line_color = Color(0.82, 0.24, 0.08, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_wood"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.6, 0.4, 0.25, 1)
+shader_parameter/line_color = Color(0.5, 0.32, 0.19, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_mattress"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.96, 0.96, 0.98, 1)
+shader_parameter/line_color = Color(0.86, 0.86, 0.9, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.03
+
+[sub_resource type="ShaderMaterial" id="Mat_blanket"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.4, 0.55, 0.92, 1)
+shader_parameter/line_color = Color(0.95, 0.85, 0.35, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.05
+
+[sub_resource type="ShaderMaterial" id="Mat_rug"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.92, 0.48, 0.52, 1)
+shader_parameter/line_color = Color(0.97, 0.62, 0.66, 1)
+shader_parameter/grid_size = 1.5
+shader_parameter/line_width = 0.04
+
+[sub_resource type="ShaderMaterial" id="Mat_rug_middle"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.98, 0.85, 0.4, 1)
+shader_parameter/line_color = Color(1.0, 0.92, 0.6, 1)
+shader_parameter/grid_size = 1.5
+shader_parameter/line_width = 0.04
+
+[sub_resource type="StandardMaterial3D" id="Mat_white"]
+albedo_color = Color(0.97, 0.97, 0.95, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_crayon_green"]
+albedo_color = Color(0.38, 0.75, 0.35, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_crayon_purple"]
+albedo_color = Color(0.65, 0.4, 0.88, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_beach_ball"]
+albedo_color = Color(0.95, 0.35, 0.4, 1)
+roughness = 0.35
+
+[node name="ToyTrackTrack" type="Node3D"]
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, -0.55, -5)
+use_collision = true
+size = Vector3(220, 1, 270)
+material = SubResource("Mat_floor")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="North" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 15, -141)
+use_collision = true
+size = Vector3(224, 30, 2)
+material = SubResource("Mat_wall")
+
+[node name="South" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 15, 131)
+use_collision = true
+size = Vector3(224, 30, 2)
+material = SubResource("Mat_wall")
+
+[node name="West" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 15, -5)
+use_collision = true
+size = Vector3(2, 30, 270)
+material = SubResource("Mat_wall")
+
+[node name="East" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 181, 15, -5)
+use_collision = true
+size = Vector3(2, 30, 270)
+material = SubResource("Mat_wall")
+
+[node name="Rug" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, -0.03, -20)
+radius = 30.0
+height = 0.04
+sides = 40
+material = SubResource("Mat_rug")
+
+[node name="Middle" type="CSGCylinder3D" parent="Rug"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+radius = 15.0
+height = 0.04
+sides = 40
+material = SubResource("Mat_rug_middle")
+
+[node name="RacingLine" type="Path3D" parent="."]
+curve = ExtResource("line")
+
+[node name="Road" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(-7, -6, -7, 0, 7, 0, 7, -6)
+mode = 2
+path_node = NodePath("../RacingLine")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_road")
+
+[node name="RailLeft" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(-7.8, -1, -7.8, 1, -7, 1, -7, -1)
+mode = 2
+path_node = NodePath("../RacingLine")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_rail")
+
+[node name="RailRight" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(7, -1, 7, 1, 7.8, 1, 7.8, -1)
+mode = 2
+path_node = NodePath("../RacingLine")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_rail")
+
+[node name="StartFinish" type="Node3D" parent="."]
+
+[node name="Line" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+size = Vector3(14, 0.04, 1.6)
+material = SubResource("Mat_checker")
+
+[node name="PostLeft" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 3.5, 0)
+use_collision = true
+size = Vector3(0.8, 7, 0.8)
+material = SubResource("Mat_post")
+
+[node name="PostRight" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 3.5, 0)
+use_collision = true
+size = Vector3(0.8, 7, 0.8)
+material = SubResource("Mat_post")
+
+[node name="Banner" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 0)
+size = Vector3(19.2, 1.6, 0.5)
+material = SubResource("Mat_checker")
+
+[node name="BoostPads" type="Node3D" parent="."]
+
+[node name="Straight" parent="BoostPads" instance=ExtResource("boost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -28)
+
+[node name="UnderTheBed" parent="BoostPads" instance=ExtResource("boost")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 73, 0, -102)
+
+[node name="BeforeTheBook" parent="BoostPads" instance=ExtResource("boost")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 136.5, 0, -58)
+
+[node name="Bed" type="Node3D" parent="."]
+
+[node name="LegNW" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 2.5, -120)
+use_collision = true
+size = Vector3(2, 5, 2)
+material = SubResource("Mat_wood")
+
+[node name="LegNE" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 2.5, -120)
+use_collision = true
+size = Vector3(2, 5, 2)
+material = SubResource("Mat_wood")
+
+[node name="LegSW" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 2.5, -84)
+use_collision = true
+size = Vector3(2, 5, 2)
+material = SubResource("Mat_wood")
+
+[node name="LegSE" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 2.5, -84)
+use_collision = true
+size = Vector3(2, 5, 2)
+material = SubResource("Mat_wood")
+
+[node name="Frame" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 5.5, -102)
+use_collision = true
+size = Vector3(50, 1, 40)
+material = SubResource("Mat_wood")
+
+[node name="Mattress" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 7.5, -102)
+use_collision = true
+size = Vector3(49, 3, 39)
+material = SubResource("Mat_mattress")
+
+[node name="Blanket" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 9.1, -94)
+size = Vector3(49.6, 0.2, 23.6)
+material = SubResource("Mat_blanket")
+
+[node name="BlanketFront" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 7.8, -82.3)
+size = Vector3(49.6, 2.8, 0.2)
+material = SubResource("Mat_blanket")
+
+[node name="Pillow" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 9.8, -116)
+size = Vector3(22, 1.8, 7)
+material = SubResource("Mat_white")
+
+[node name="Headboard" type="CSGBox3D" parent="Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 8, -122.5)
+use_collision = true
+size = Vector3(52, 16, 1.5)
+material = SubResource("Mat_wood")
+
+[node name="Book" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 0, -21.5)
+script = ExtResource("book_pile")
+count = 2
+book_size = Vector3(28, 1.5, 14)
+variety = 1
+
+[node name="Blocks" type="Node3D" parent="."]
+
+[node name="Stack4" type="StaticBody3D" parent="Blocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, 34)
+script = ExtResource("block_stack")
+count = 4
+block_size = 4.0
+
+[node name="Stack2" type="StaticBody3D" parent="Blocks"]
+transform = Transform3D(0.9, 0, 0.44, 0, 1, 0, -0.44, 0, 0.9, 105, 0, 28)
+script = ExtResource("block_stack")
+count = 2
+block_size = 4.0
+first_color = 2
+
+[node name="Stack3" type="StaticBody3D" parent="Blocks"]
+transform = Transform3D(0.96, 0, -0.28, 0, 1, 0, 0.28, 0, 0.96, 117, 0, 25)
+script = ExtResource("block_stack")
+count = 3
+block_size = 4.0
+first_color = 1
+
+[node name="Stack1" type="StaticBody3D" parent="Blocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -30)
+script = ExtResource("block_stack")
+count = 1
+block_size = 4.0
+first_color = 3
+
+[node name="Crayons" type="Node3D" parent="."]
+
+[node name="Green" type="CSGCylinder3D" parent="Crayons"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 40, 1.2, 20)
+use_collision = true
+radius = 1.2
+height = 18.0
+sides = 8
+material = SubResource("Mat_crayon_green")
+
+[node name="GreenTip" type="CSGCylinder3D" parent="Crayons/Green"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 0)
+radius = 1.2
+height = 3.0
+sides = 8
+cone = true
+material = SubResource("Mat_crayon_green")
+
+[node name="Purple" type="CSGCylinder3D" parent="Crayons"]
+transform = Transform3D(0, -0.9, -0.44, 1, 0, 0, 0, -0.44, 0.9, 45, 1.2, 26)
+use_collision = true
+radius = 1.2
+height = 18.0
+sides = 8
+material = SubResource("Mat_crayon_purple")
+
+[node name="PurpleTip" type="CSGCylinder3D" parent="Crayons/Purple"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 0)
+radius = 1.2
+height = 3.0
+sides = 8
+cone = true
+material = SubResource("Mat_crayon_purple")
+
+[node name="BeachBall" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 6, 10)
+use_collision = true
+radius = 6.0
+radial_segments = 24
+rings = 12
+material = SubResource("Mat_beach_ball")
+
+[node name="Stripe" type="CSGCylinder3D" parent="BeachBall"]
+radius = 6.05
+height = 2.4
+sides = 24
+material = SubResource("Mat_white")
+
+[node name="TrainSet" type="Node3D" parent="."]
+
+[node name="TrainLine" type="Path3D" parent="TrainSet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 0, 60)
+curve = ExtResource("train_line")
+
+[node name="Train" type="Node3D" parent="TrainSet" node_paths=PackedStringArray("path")]
+script = ExtResource("toy_train")
+path = NodePath("../TrainLine")
+speed = 6.0

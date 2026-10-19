@@ -222,13 +222,19 @@ func _update_safe_position(delta: float) -> void:
 	if not is_on_floor() or _respawning or _safe_check_timer > 0.0:
 		return
 	_safe_check_timer = 0.1
+	# A moving floor (the toy train, moving platforms) won't be there later, so it's never safe
+	# ground, even at the moment it stops to turn round.
+	for i in get_slide_collision_count():
+		if get_slide_collision(i).get_collider() is AnimatableBody3D:
+			return
 
 	var space := get_world_3d().direct_space_state
 	var r := safe_ground_check_radius
 	for offset: Vector3 in [Vector3(r, 0, 0), Vector3(-r, 0, 0), Vector3(0, 0, r), Vector3(0, 0, -r)]:
 		var from := global_position + offset + Vector3.UP * 0.5
 		var query := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN, 1)
-		if space.intersect_ray(query).is_empty():
+		var hit := space.intersect_ray(query)
+		if hit.is_empty() or hit.collider is AnimatableBody3D:
 			return
 	_safe_position = global_position
 

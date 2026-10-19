@@ -170,8 +170,14 @@ func _run() -> void:
 
 	# 4. Back in the world: the arch starts the race, Pip arrives back driving, the trophy shows.
 	var race_id := race.race_id
-	var stand_path := "Hub/DinoLoopTrophy" if race_id == "dino_loop" else "Hub/CloudCircuitTrophy"
-	var arch_path := "DinoValley/RaceArch" if race_id == "dino_loop" else "SkyIslands/RaceArch"
+	var places := {
+		"dino_loop": ["Hub/DinoLoopTrophy", "DinoValley/RaceArch"],
+		"cloud_circuit": ["Hub/CloudCircuitTrophy", "SkyIslands/RaceArch"],
+		"toy_track": ["Hub/ToyTrackTrophy", "ToyRoom/RaceArch"],
+		"pixel_circuit": ["Hub/PixelCircuitTrophy", "PixelLand/RaceArch"],
+	}
+	var stand_path: String = places[race_id][0]
+	var arch_path: String = places[race_id][1]
 	var world := load_scene("res://world/overworld.tscn")
 	await frames(5)
 	var pip: Pip = world.get_node("Pip")
@@ -179,7 +185,7 @@ func _run() -> void:
 	var arch: RaceArch = world.get_node(arch_path)
 	print("hub trophy stand shows the cup=%s, arch trophy visible=%s" % [stand.has_trophy(), arch.get_node("Trophy").visible])
 	Travel.last_trip = {}
-	pip.start_driving_at(arch.global_position + Vector3(0, 0, 10), 0.0)
+	pip.start_driving_at(arch.global_transform * Vector3(0, 0, 10), arch.global_rotation.y)
 	await frames(10)
 	await shot("4_arch")
 	Input.action_press("kart_accelerate")
