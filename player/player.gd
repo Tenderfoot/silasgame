@@ -222,6 +222,9 @@ func _update_safe_position(delta: float) -> void:
 	if not is_on_floor() or _respawning or _safe_check_timer > 0.0:
 		return
 	_safe_check_timer = 0.1
+	# A moving floor (the toy train) won't be there later, so it's never safe ground.
+	if get_platform_velocity().length_squared() > 0.01:
+		return
 
 	var space := get_world_3d().direct_space_state
 	var r := safe_ground_check_radius

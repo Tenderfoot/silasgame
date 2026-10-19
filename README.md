@@ -35,13 +35,14 @@ Scenes (`.tscn`) and their scripts (`.gd`) live together in feature folders. Bin
 - `world/overworld.tscn` (main scene, F5): the hub and Dino Valley, with balls to collect
 - `world/dino_loop_race.tscn` (open it, then F6): the Dino Loop race on its own (in the game, drive through the chequered arch at the end of the Dino Valley road)
 - `world/cloud_circuit_race.tscn` (open it, then F6): the Cloud Circuit race (in the game, through the arch on the Sky Islands meadow)
+- `world/toy_track_race.tscn` (open it, then F6): the Toy Track race (in the game, through the arch at the far end of the Toy Room)
 - `world/playground.tscn` (open it, then F6): walk, summon the kart, and drive between the jump course and the kart track
 - `world/test_level.tscn` (open it, then F6): Pip on foot only
 - `world/kart_test.tscn` (open it, then F6): the kart only, on its test track
 
 ## Scripted playtests
 
-Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). `sky_test` checks the Sky Islands (the rainbow road climb, bouncy clouds, a balloon hop, the castle tower, falling off). `race_test` drives whole races with Pip on autopilot at different speeds; run it with `--fixed-fps 60` and it finishes in about 30 seconds. Set `RACE_SCENE=res://world/cloud_circuit_race.tscn` to test the Cloud Circuit instead. Run one headless from the project folder:
+Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). `sky_test` checks the Sky Islands (the rainbow road climb, bouncy clouds, a balloon hop, the castle tower, falling off). `toy_test` checks the Toy Room (the slinky and bed bounces, the shelf, book stairs and blocks, riding the train, the kart ramp). `race_test` drives whole races with Pip on autopilot at different speeds; run it with `--fixed-fps 60` and it finishes in about 30 seconds. Set `RACE_SCENE=res://world/cloud_circuit_race.tscn` (or `toy_track_race.tscn`) to test another track. Run one headless from the project folder:
 
 ```bash
 godot --headless --path . res://tests/kart_drive_test.tscn

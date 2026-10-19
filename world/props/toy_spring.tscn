@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/props/toy_spring.gd" id="1_script"]
+[ext_resource type="Script" path="res://world/props/bouncer.gd" id="2_bouncer"]
+
+[sub_resource type="TorusMesh" id="Mesh_coil"]
+inner_radius = 1.25
+outer_radius = 1.6
+rings = 24
+ring_segments = 8
+
+[node name="ToySpring" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Coils" type="Node3D" parent="."]
+
+[node name="Coil0" type="MeshInstance3D" parent="Coils"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_coil")
+
+[node name="Coil1" type="MeshInstance3D" parent="Coils"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("Mesh_coil")
+
+[node name="Coil2" type="MeshInstance3D" parent="Coils"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+mesh = SubResource("Mesh_coil")
+
+[node name="Coil3" type="MeshInstance3D" parent="Coils"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+mesh = SubResource("Mesh_coil")
+
+[node name="Coil4" type="MeshInstance3D" parent="Coils"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+mesh = SubResource("Mesh_coil")
+
+[node name="Coil5" type="MeshInstance3D" parent="Coils"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("Mesh_coil")
+
+[node name="Bouncer" type="Area3D" parent="."]
+script = ExtResource("2_bouncer")
+size = Vector3(3.4, 1.4, 3.4)
