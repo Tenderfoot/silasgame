@@ -4,7 +4,7 @@
 
 ## Main menu
 
-The game starts on the main menu: the menu picture with big icon buttons and the menu theme. Press Start (or Esc) any time to bring it back; the game pauses underneath. The green play button carries on, the blue house leaves a race (it only shows during races), and the red power button quits. To skip the menu at start, run with `--no-menu`:
+The game starts on the main menu: the menu picture with big icon buttons and the menu theme. In the world, each zone plays its own song, and the hub song plays between them; races play their zone's song. Press Start (or Esc) any time to bring it back; the game pauses underneath. The green play button carries on, the blue house leaves a race (it only shows during races), and the red power button quits. To skip the menu at start, run with `--no-menu`:
 
 ```bash
 godot --path . -- --no-menu
@@ -54,7 +54,7 @@ Scenes (`.tscn`) and their scripts (`.gd`) live together in feature folders. Bin
 
 ## Scripted playtests
 
-Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). `sky_test` checks the Sky Islands (the rainbow road climb, bouncy clouds, a balloon hop, the castle tower, falling off). `toy_test` checks the Toy Room (the slinky and bed bounces, the shelf, book stairs and blocks, riding the train, the kart ramp). `pixel_test` checks Pixel Land (bump blocks, the pyramid, the ferry and pool, the lift, the controller's button stairs). `menu_test` checks the pause menu (the world and race countdown freeze, the music, carrying on without a stray jump, the home button). `race_test` drives whole races with Pip on autopilot at different speeds; run it with `--fixed-fps 60` and it finishes in about 30 seconds. Set `RACE_SCENE=res://world/cloud_circuit_race.tscn` (or `toy_track_race.tscn`, `pixel_circuit_race.tscn`) to test another track. Run one headless from the project folder:
+Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). `sky_test` checks the Sky Islands (the rainbow road climb, bouncy clouds, a balloon hop, the castle tower, falling off). `toy_test` checks the Toy Room (the slinky and bed bounces, the shelf, book stairs and blocks, riding the train, the kart ramp). `pixel_test` checks Pixel Land (bump blocks, the pyramid, the ferry and pool, the lift, the controller's button stairs). `menu_test` checks the pause menu (the world and race countdown freeze, the music, carrying on without a stray jump, the home button). `music_test` checks that each zone and race plays the right song. `race_test` drives whole races with Pip on autopilot at different speeds; run it with `--fixed-fps 60` and it finishes in about 30 seconds. Set `RACE_SCENE=res://world/cloud_circuit_race.tscn` (or `toy_track_race.tscn`, `pixel_circuit_race.tscn`) to test another track. Run one headless from the project folder:
 
 ```bash
 godot --headless --path . res://tests/kart_drive_test.tscn

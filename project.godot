@@ -21,6 +21,7 @@ ScreenFader="*res://common/screen_fader.gd"
 GameState="*res://common/game_state.gd"
 Travel="*res://common/travel.gd"
 MainMenu="*res://ui/main_menu.tscn"
+Music="*res://common/music.gd"
 
 [display]
 

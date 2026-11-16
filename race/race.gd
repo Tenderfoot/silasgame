@@ -14,6 +14,8 @@ enum State { COUNTDOWN, RACING, FINISHED }
 
 ## Name used for this race's trophy and rewards in the save file.
 @export var race_id := "race"
+## The song for this race (it uses its zone's song).
+@export var music: AudioStream
 @export_range(1, 9) var laps := 3
 ## The racing line. Its start is the start/finish line, and it runs the way the race goes.
 @export var line: Path3D
@@ -82,6 +84,7 @@ var _closing := false
 
 func _ready() -> void:
 	add_to_group("race")
+	Music.play(music)
 	pip_racer = Racer.new()
 	pip_racer.name = "Pip"
 	pip_racer.color = Color(0.82, 0.45, 0.22)
