@@ -81,6 +81,7 @@ var _closing := false
 
 
 func _ready() -> void:
+	add_to_group("race")
 	pip_racer = Racer.new()
 	pip_racer.name = "Pip"
 	pip_racer.color = Color(0.82, 0.45, 0.22)
@@ -109,7 +110,7 @@ func _ready() -> void:
 func _countdown() -> void:
 	for n in [3, 2, 1]:
 		_hud.show_count(n)
-		await get_tree().create_timer(countdown_step, true, true).timeout
+		await get_tree().create_timer(countdown_step, false, true).timeout
 	_hud.show_count(0)
 	for racer in racers:
 		racer.kart.controls_locked = false
@@ -231,7 +232,7 @@ func _finish() -> void:
 
 	var rewards := _give_rewards(place)
 	_hud.show_finish(place)
-	await get_tree().create_timer(1.5, true, true).timeout
+	await get_tree().create_timer(1.5, false, true).timeout
 	_rank()
 	var standings: Array[Dictionary] = []
 	var order := racers.duplicate()

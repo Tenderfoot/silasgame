@@ -13,8 +13,9 @@ A cartoon 3D platformer / kart racer built in Godot 4.7 (GDScript) by Grant for 
   - Sky Islands (Grant asked for it before Milestone 6): a rainbow road climbs from the hub's east gate (50 balls) to floating islands with bouncy clouds, hot-air balloons, a sky castle, and the Cloud Circuit race (open edges, by request). Silas chose bouncy clouds, balloons, and a castle; he said no rainbow bridges between islands, so those are cloud bridges.
 - **Built, awaiting playtest:** the Toy Room (branch `toy-room`), a giant bedroom through the hub's west gate (150 balls). Pip is tiny: a slinky throws him onto a trampoline bed, a bounce reaches the teddy's shelf, book piles are stairs to the desk, counting blocks (1 to 6) lead to a rainbow ball, and he can ride a toy train through a tunnel. There's also an orange kart ramp, and the Toy Track race (orange track, under the bed, over a big book). Grant picked the theme from a list; Silas hasn't weighed in yet.
 - **Built, awaiting playtest:** Pixel Land (branch `video-game-world`, stacked on `toy-room`), a video-game world through the hub's south gate (220 balls). Pip walks into the screen of a giant arcade cabinet. Inside: gold bump blocks to jump into from below, a stepped pyramid, a ferry over a pixel pool, a lift, and a giant controller whose red button raises stairs. The Pixel Circuit race has a neon grid track. Grant asked for a video game theme; the details are defaults.
+- **Built, awaiting playtest:** the main menu (branch `main-menu`, off `main`). The game boots on Grant's menu picture (`assets/images/MenuBackground.png`) with big icon buttons and his menu theme (`assets/music/MenuTheme.wav`, looping). Start / Esc opens the same screen as a pause menu. Play carries on, a house button leaves a race (races only), and a power button quits.
 - **Next:** playtest the Toy Room and Pixel Land, then 6 (feel: particles, code-generated sound and music), then 7 (playtest and Windows build).
-- **The greybox look is final.** Grant decided the art will not change: no models, textures, toon shader, or art pass. Build new things in the same style (CSG shapes, the grid shader, primitive-built characters). There is no audio yet.
+- **The greybox look is final.** Grant decided the art will not change: no models, textures, toon shader, or art pass. Build new things in the same style (CSG shapes, the grid shader, primitive-built characters). The only audio is the menu theme. Grant is making music with a music agent (prompts per zone), so Milestone 6 music may come as files rather than code.
 
 ## Design rules (the player is 6)
 
@@ -47,16 +48,17 @@ The Godot exe (use the full path from bash):
 ```bash
 godot --headless --path . --import                            # after adding scripts or scenes: catches parse errors, makes .uid files
 godot --headless --path . res://tests/hub_zone_test.tscn      # run one scripted playtest
-godot --path . --resolution 1280x720 --write-movie out.png --fixed-fps 30 --quit-after 45 res://world/overworld.tscn   # screenshot frames
+godot --path . --resolution 1280x720 --write-movie out.png --fixed-fps 30 --quit-after 45 res://world/overworld.tscn -- --no-menu   # screenshot frames
 ```
 
-- `tests/` holds scripted playtests: `player_movement_test`, `kart_drive_test`, `hop_test`, `hub_zone_test`, `race_test` (set `RACE_SCENE` to pick a track), `sky_test`, `toy_test`, and `pixel_test`. Each loads a level, presses inputs, and **prints measurements** (they don't assert).
+- `tests/` holds scripted playtests: `player_movement_test`, `kart_drive_test`, `hop_test`, `hub_zone_test`, `race_test` (set `RACE_SCENE` to pick a track), `sky_test`, `toy_test`, `pixel_test`, and `menu_test`. Each loads a level, presses inputs, and **prints measurements** (they don't assert).
   - Run them all after any gameplay change and compare the numbers: jump peak 2.29 / double 4.17, kart top speed 22, drift slip ~23°, boost 29.7, mesa jump lands. In `race_test`, Pip wins flat out (a lap at 22 m/s takes about 22.7 s on Dino Loop, 22.3 s on Toy Track) and after idling 15 s. On Dino Loop and Cloud Circuit the 17 and 13 m/s drivers end in photo finishes that can go either way (seen on `main` too, Oct 2026); the Toy Track wins at every speed, and the Pixel Circuit's 13 m/s driver ties for 1st.
   - Add `--fixed-fps 60` and headless tests run about 9x faster than real time (`race_test` takes about 30 s). It works windowed with `SHOTS_DIR` too.
   - Under `--fixed-fps`, Jolt sometimes prints "exceeded the maximum number of jobs". It's intermittent and happens with or without new content, never at normal speed. `race_test` also leaks a little at exit because it frees race scenes mid-race. Both are harmless.
   - `sky_test` should show: rainbow road climb in about 21 s, Pip bounces 6 m and the kart 2.9 m, the balloon hop lands, the castle cloud reaches the tower top (60 m), and a fall comes back in under 2 s.
   - `toy_test` should show: the west gate opens at 150, the slinky throws Pip 7.4 m and onto the bed, the bed bounces him to about 12.5 m, he reaches the shelf (11 m), the desk (9 m), and the top block (12 m) with its rainbow, the train carries him about 36 m in 8 s without making the train his safe spot, and the train stops while he stands in front of it. The kart ramp peaks at 2.2 m. It saves screenshots too.
   - `pixel_test` should show: the south gate opens at 220, Pip walks through the cabinet, all 5 bump blocks pop (+14) and stay empty after a reload, the pyramid top (10 m) and its rainbow, the ferry carries him (never his safe spot) to the island, the pool fades him back in under 1 s, the lift reaches its platform (10 m), the red button raises the stairs and he climbs them, and the arch starts the Pixel Circuit.
+  - `menu_test` should show: no menu at test start, pausing freezes Pip (0 m) and the race countdown, the music plays then pauses, the play button (A) and B both carry on without Pip jumping, the house shows only in races and sends him back to the overworld.
   - `sky_test` has one kart reset near the top of the rainbow road (at 20.7 s); it happens on `main` too.
   - `hop_test` and `hub_zone_test` also save screenshots when run windowed with `SHOTS_DIR=<dir>` set. **Look at screenshots** for anything visual; several bugs were only caught that way.
 - `tests/` is excluded from exports. Export templates are **not installed yet** (Editor → Manage Export Templates), so `builds/` is empty. The Windows export preset outputs `builds/windows/SilasGame.exe`.
@@ -65,6 +67,7 @@ godot --path . --resolution 1280x720 --write-movie out.png --fixed-fps 30 --quit
 ## Gotchas (learned the hard way)
 
 - **`.tscn` `Transform3D(...)` is row-major**: `(x.x, y.x, z.x, x.y, y.y, z.y, x.z, y.z, z.z, origin)`. Hand-writing rotations column-wise inverts them. Yaw +90° is `Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, ...)`. When unsure, check with `var_to_str(node.transform)` in a headless script.
+- **Godot's default `ui_accept` / `ui_cancel` have no controller buttons.** `project.godot` overrides them to add A and B. Test nodes that set `PROCESS_MODE_ALWAYS` must set the level they add to `PAUSABLE`, or it ignores the pause.
 - **Autoloads don't exist under `--script` mode.** Write tests as scenes (`extends Node`) instead.
 - **Don't run `python3`.** It's the Windows Store stub and hangs. Use sed, perl, or awk.
 - **Moving floors are never safe ground.** `Player._update_safe_position` skips any frame where Pip touches an `AnimatableBody3D`, and its ground rays ignore them too, so a respawn can't put Pip where a train car or platform used to be. Keep anything Pip rides an `AnimatableBody3D` moved in `_physics_process` (with `sync_to_physics`), so he gets carried.
@@ -84,6 +87,7 @@ godot --path . --resolution 1280x720 --write-movie out.png --fixed-fps 30 --quit
   - `Travel`: `start_race(scene, back_at, back_yaw)` and `finish_race()`. Fades and changes scene, and `take_arrival()` tells the overworld where to put Pip, already driving. Tests set `record_only`.
 - **Physics layers:** 1 = world, 2 = player, 3 = kart (bit value 4). Pickups and gate triggers mask players and the kart (value 6). The pressure plate masks the kart only (4).
 - **Render layer 2 = characters.** Blob-shadow decals use cull mask 1, so they don't draw on Pip or the kart.
+- **Menu (`ui/main_menu.tscn`, autoload `MainMenu`):** a `PROCESS_MODE_ALWAYS` CanvasLayer (layer 110, above the fader) that pauses the tree. It opens at boot only when the current scene is the main scene (so not in tests or F6), and never with `-- --no-menu`. It closes by fading first, then unpausing, so the A press doesn't also jump. Buttons are `ui/menu_icon_button.gd` (icons drawn in `_draw`). Races join the `race` group so the menu knows to show the house. The race's countdown and results timers respect pause.
 - **`player/pip.tscn`** holds the walking `Player` (CharacterBody3D), the `Kart`, and the one real `Camera3D`. `pip.gd` switches modes with `kart_toggle` (X / E) and blends the camera between the two rigs.
 - **`kart/kart.gd`:** an invisible frictionless, rotation-locked RigidBody ball does the physics, and the model follows it.
   - Grip swings velocity toward the heading; slip ≈ turn rate / grip.
