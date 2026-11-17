@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/images/MenuBackground.png" id="2_bg"]
+[ext_resource type="Script" path="res://ui/menu_icon_button.gd" id="3_button"]
+[ext_resource type="AudioStream" path="res://assets/music/MenuTheme.wav" id="4_music"]
+
+[node name="MainMenu" type="CanvasLayer"]
+layer = 110
+script = ExtResource("1_menu")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_music")
+volume_db = -6.0
+
+[node name="Root" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Buttons" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 120.0
+offset_top = -110.0
+offset_right = 380.0
+offset_bottom = 400.0
+grow_vertical = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Play" type="Button" parent="Root/Buttons"]
+custom_minimum_size = Vector2(260, 190)
+layout_mode = 2
+script = ExtResource("3_button")
+color = Color(0.3, 0.78, 0.35, 1)
+
+[node name="Home" type="Button" parent="Root/Buttons"]
+custom_minimum_size = Vector2(200, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("3_button")
+icon_shape = 1
+color = Color(0.25, 0.55, 0.95, 1)
+
+[node name="Quit" type="Button" parent="Root/Buttons"]
+custom_minimum_size = Vector2(160, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("3_button")
+icon_shape = 2
+color = Color(0.9, 0.3, 0.3, 1)

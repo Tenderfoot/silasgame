@@ -99,6 +99,7 @@ func get_camera() -> Camera3D:
 ## Throw Pip straight up (bouncy clouds). Refreshes his double jump.
 func bounce(up_speed: float) -> void:
 	velocity.y = up_speed
+	Sfx.play("bounce", randf_range(0.95, 1.05))
 	_coyote_timer = 0.0
 	_jump_buffer_timer = 0.0
 	_air_jumps_used = 0
@@ -132,6 +133,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	var on_floor := is_on_floor()
+	if on_floor and not _was_on_floor and fall_speed > 4.0:
+		Sfx.play("land", randf_range(0.9, 1.1), linear_to_db(clampf(fall_speed / 16.0, 0.35, 1.0)))
 	if on_floor and not _was_on_floor and fall_speed > 6.0:
 		_squash(Vector3(1.25, 0.75, 1.25))
 	_was_on_floor = on_floor
@@ -182,10 +185,12 @@ func _handle_jump() -> void:
 		return
 	if _coyote_timer > 0.0:
 		_jump(jump_height)
+		Sfx.play("jump", randf_range(0.95, 1.05))
 	elif _air_jumps_used < air_jumps:
 		_air_jumps_used += 1
 		_jump(double_jump_height)
 		_spin()
+		Sfx.play("double_jump")
 
 
 func _jump(height: float) -> void:
@@ -255,12 +260,14 @@ func _update_shadow() -> void:
 
 func _respawn() -> void:
 	_respawning = true
+	Sfx.play("fall")
 	await ScreenFader.fade_through(_teleport_to_safe_position)
 	_respawning = false
 
 
 func _teleport_to_safe_position() -> void:
 	global_position = _safe_position
+	Sfx.play("pop")
 	velocity = Vector3.ZERO
 	reset_physics_interpolation()
 	_camera_rig.snap_to_target()

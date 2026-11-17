@@ -14,6 +14,8 @@ enum State { COUNTDOWN, RACING, FINISHED }
 
 ## Name used for this race's trophy and rewards in the save file.
 @export var race_id := "race"
+## The song for this race (it uses its zone's song).
+@export var music: AudioStream
 @export_range(1, 9) var laps := 3
 ## The racing line. Its start is the start/finish line, and it runs the way the race goes.
 @export var line: Path3D
@@ -81,6 +83,8 @@ var _closing := false
 
 
 func _ready() -> void:
+	add_to_group("race")
+	Music.play(music)
 	pip_racer = Racer.new()
 	pip_racer.name = "Pip"
 	pip_racer.color = Color(0.82, 0.45, 0.22)
@@ -109,7 +113,7 @@ func _ready() -> void:
 func _countdown() -> void:
 	for n in [3, 2, 1]:
 		_hud.show_count(n)
-		await get_tree().create_timer(countdown_step, true, true).timeout
+		await get_tree().create_timer(countdown_step, false, true).timeout
 	_hud.show_count(0)
 	for racer in racers:
 		racer.kart.controls_locked = false
@@ -231,7 +235,7 @@ func _finish() -> void:
 
 	var rewards := _give_rewards(place)
 	_hud.show_finish(place)
-	await get_tree().create_timer(1.5, true, true).timeout
+	await get_tree().create_timer(1.5, false, true).timeout
 	_rank()
 	var standings: Array[Dictionary] = []
 	var order := racers.duplicate()

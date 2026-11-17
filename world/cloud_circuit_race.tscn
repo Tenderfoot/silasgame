@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://race/race.gd" id="1_race"]
+[ext_resource type="AudioStream" path="res://assets/music/SkySong.wav" id="race_song"]
 [ext_resource type="PackedScene" path="res://world/sky_high.tscn" id="2_sky"]
 [ext_resource type="PackedScene" path="res://world/cloud_circuit_track.tscn" id="3_track"]
 [ext_resource type="PackedScene" path="res://player/pip.tscn" id="4_pip"]
@@ -13,6 +14,7 @@
 [node name="CloudCircuitRace" type="Node3D" node_paths=PackedStringArray("line")]
 script = ExtResource("1_race")
 race_id = "cloud_circuit"
+music = ExtResource("race_song")
 line = NodePath("Track/RacingLine")
 
 [node name="SkyAndSun" parent="." instance=ExtResource("2_sky")]

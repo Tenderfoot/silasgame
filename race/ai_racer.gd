@@ -21,6 +21,7 @@ var autopilot: Autopilot
 
 func _ready() -> void:
 	kart = KART_SCENE.instantiate()
+	kart.makes_sounds = false
 	_swap_driver()
 	_paint()
 	add_child(kart)

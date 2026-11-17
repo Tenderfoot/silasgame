@@ -48,6 +48,7 @@ func _try_open() -> void:
 		return
 	_is_open = true
 	GameState.open_gate(get_id())
+	Sfx.play("gate")
 	_label.modulate = Color(0.5, 1.0, 0.5)
 	_confetti.restart()
 	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
