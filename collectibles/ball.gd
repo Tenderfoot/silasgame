@@ -50,6 +50,10 @@ func collect() -> void:
 		return
 	_collected = true
 	GameState.collect(get_id(), get_value())
+	if get_value() >= 10:
+		Sfx.play("rainbow")
+	else:
+		Sfx.play_ball()
 	set_deferred("monitoring", false)
 
 	_burst.restart()

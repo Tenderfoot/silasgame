@@ -54,7 +54,7 @@ Scenes (`.tscn`) and their scripts (`.gd`) live together in feature folders. Bin
 
 ## Scripted playtests
 
-Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). `sky_test` checks the Sky Islands (the rainbow road climb, bouncy clouds, a balloon hop, the castle tower, falling off). `toy_test` checks the Toy Room (the slinky and bed bounces, the shelf, book stairs and blocks, riding the train, the kart ramp). `pixel_test` checks Pixel Land (bump blocks, the pyramid, the ferry and pool, the lift, the controller's button stairs). `menu_test` checks the pause menu (the world and race countdown freeze, the music, carrying on without a stray jump, the home button). `music_test` checks that each zone and race plays the right song. `race_test` drives whole races with Pip on autopilot at different speeds; run it with `--fixed-fps 60` and it finishes in about 30 seconds. Set `RACE_SCENE=res://world/cloud_circuit_race.tscn` (or `toy_track_race.tscn`, `pixel_circuit_race.tscn`) to test another track. Run one headless from the project folder:
+Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). `sky_test` checks the Sky Islands (the rainbow road climb, bouncy clouds, a balloon hop, the castle tower, falling off). `toy_test` checks the Toy Room (the slinky and bed bounces, the shelf, book stairs and blocks, riding the train, the kart ramp). `pixel_test` checks Pixel Land (bump blocks, the pyramid, the ferry and pool, the lift, the controller's button stairs). `menu_test` checks the pause menu (the world and race countdown freeze, the music, carrying on without a stray jump, the home button). `music_test` checks that each zone and race plays the right song. `sfx_test` checks that the sound effects fire at the right moments. `race_test` drives whole races with Pip on autopilot at different speeds; run it with `--fixed-fps 60` and it finishes in about 30 seconds. Set `RACE_SCENE=res://world/cloud_circuit_race.tscn` (or `toy_track_race.tscn`, `pixel_circuit_race.tscn`) to test another track. Run one headless from the project folder:
 
 ```bash
 godot --headless --path . res://tests/kart_drive_test.tscn
@@ -72,6 +72,20 @@ godot --headless --path . res://tests/kart_drive_test.tscn
 | Drift (hold while steering) | RB | Shift |
 | Reset kart | Y | R |
 | Hop in / out of the kart (summons it if it's far away) | X | E |
+
+## Sound effects
+
+The sound effects in `assets/sounds` are made by a script, `tools/make_sfx.gd`. To tweak one, edit its function and remake them all:
+
+```bash
+godot --headless --path . --script res://tools/make_sfx.gd
+```
+
+```bash
+godot --headless --path . --import
+```
+
+To use a different sound instead, drop a WAV with the same name into `assets/sounds` (and don't rerun the script, which would overwrite it).
 
 ## Saved progress
 

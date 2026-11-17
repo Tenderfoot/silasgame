@@ -22,6 +22,7 @@ GameState="*res://common/game_state.gd"
 Travel="*res://common/travel.gd"
 MainMenu="*res://ui/main_menu.tscn"
 Music="*res://common/music.gd"
+Sfx="*res://common/sfx.gd"
 
 [display]
 

@@ -41,6 +41,15 @@ extends Node3D
 @export var boost_speed_multiplier := 1.35
 @export var boost_acceleration := 40.0
 
+@export_group("Sound")
+## Only Pip's kart makes sounds; AI racers turn this off.
+@export var makes_sounds := true
+## Engine volume (dB) at full speed. It's a little quieter when slow.
+@export_range(-40.0, 6.0) var engine_volume_db := -16.0
+## Engine pitch when idling and at top speed.
+@export var engine_pitch_idle := 0.7
+@export var engine_pitch_top := 1.6
+
 @export_group("Physics")
 @export var gravity_multiplier := 2.0
 ## Falling below this height resets the kart to the last safe spot.
@@ -69,6 +78,9 @@ var autopilot_drift := false
 
 ## Which way the kart points, in radians around the Y axis (0 = facing -Z).
 var heading := 0.0
+
+var _engine: AudioStreamPlayer
+var _last_drift_level := 0
 
 @onready var _ball: RigidBody3D = $Ball
 @onready var _ball_shape: CollisionShape3D = $Ball/CollisionShape3D
@@ -112,6 +124,11 @@ func _ready() -> void:
 	_boost_flame.visible = false
 	_driver.visible = player_controlled
 	_update_visuals(0.0)
+	_engine = AudioStreamPlayer.new()
+	_engine.name = "Engine"
+	_engine.stream = preload("res://assets/sounds/engine.wav")
+	_engine.volume_db = engine_volume_db
+	add_child(_engine)
 
 
 ## Take the kart out of the world until it's summoned.
@@ -149,6 +166,8 @@ func summon(at: Vector3, new_heading: float, velocity: Vector3, fallback_safe_po
 	reset_physics_interpolation()
 	_camera_rig.snap_to_target()
 	_poof.restart()
+	if makes_sounds:
+		Sfx.play("poof")
 
 
 func get_velocity() -> Vector3:
@@ -184,6 +203,8 @@ func is_boosting() -> bool:
 ## Throw the kart upward (bouncy clouds), keeping its speed along the ground.
 func launch(up_speed: float) -> void:
 	_ball.linear_velocity.y = maxf(_ball.linear_velocity.y, up_speed)
+	if makes_sounds:
+		Sfx.play("bounce", randf_range(0.75, 0.85))
 
 
 ## Fell somewhere it can't come back from: reset to safe ground, or vanish if nobody's driving.
@@ -202,6 +223,7 @@ func boost(duration: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_engine()
 	if _stowed:
 		return
 	var normal := Vector3.UP
@@ -320,6 +342,9 @@ func _update_drift(delta: float) -> void:
 		_drift_charge += delta
 
 	var level := _drift_level()
+	if makes_sounds and level > _last_drift_level:
+		Sfx.play("drift_ding", 1.0 if level == 1 else 1.26)
+	_last_drift_level = level
 	for sparks in _sparks:
 		sparks.emitting = _drifting and _grounded
 	if _drifting:
@@ -337,6 +362,8 @@ func _drift_level() -> int:
 
 
 func _end_drift() -> void:
+	if makes_sounds and _drift_level() > 0:
+		Sfx.play("boost")
 	match _drift_level():
 		1: boost(boost_time_level_1)
 		2: boost(boost_time_level_2)
@@ -438,12 +465,16 @@ func _reset() -> void:
 		_poof.restart()
 		return
 	_resetting = true
+	if makes_sounds:
+		Sfx.play("fall")
 	await ScreenFader.fade_through(_teleport_to_safe_position)
 	_resetting = false
 
 
 func _teleport_to_safe_position() -> void:
 	_clear_drive_state()
+	if makes_sounds and not autopilot:
+		Sfx.play("pop")
 	_ball.global_position = _safe_position + Vector3.UP * 0.2
 	_ball.linear_velocity = Vector3.ZERO
 	heading = _safe_heading
@@ -452,3 +483,26 @@ func _teleport_to_safe_position() -> void:
 	_update_visuals(0.0)
 	reset_physics_interpolation()
 	_camera_rig.snap_to_target()
+
+
+## The engine hums while Pip drives: higher as the kart speeds up, a bit higher in the air
+## and when boosting, and off when parked or put away.
+func _update_engine() -> void:
+	if not _engine:
+		return
+	var running := makes_sounds and player_controlled and not _stowed
+	if not running:
+		if _engine.playing:
+			_engine.stop()
+		return
+	if not _engine.playing:
+		_engine.pitch_scale = engine_pitch_idle
+		_engine.play()
+	var speed_share := clampf(absf(get_speed()) / max_speed, 0.0, 1.4)
+	var pitch := lerpf(engine_pitch_idle, engine_pitch_top, speed_share)
+	if is_boosting():
+		pitch += 0.15
+	if not _grounded:
+		pitch += 0.1
+	_engine.pitch_scale = lerpf(_engine.pitch_scale, pitch, 0.12)
+	_engine.volume_db = engine_volume_db + linear_to_db(0.55 + 0.45 * minf(speed_share, 1.0))

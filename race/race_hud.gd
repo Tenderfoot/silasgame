@@ -94,6 +94,7 @@ func set_lap(lap: int) -> void:
 
 ## Show 3, 2 or 1, or GO for 0.
 func show_count(n: int) -> void:
+	Sfx.play("go" if n == 0 else "beep")
 	_count.visible = true
 	_count.text = "GO!" if n == 0 else str(n)
 	_count.label_settings.font_color = COUNT_COLORS[n]
@@ -119,6 +120,7 @@ func flash_last_lap() -> void:
 
 ## The big chequered flag when Pip crosses the line.
 func show_finish(place: int) -> void:
+	Sfx.play("win" if place == 1 else "finish")
 	_count.visible = true
 	_count.text = "%d%s" % [place, _suffix(place)]
 	_count.label_settings.font_color = PLACE_COLORS[clampi(place - 1, 0, PLACE_COLORS.size() - 1)]
