@@ -30,10 +30,18 @@ extends Node3D
 		start_offset = value
 		_rebuild()
 
-const CAR_COLORS: Array[Color] = [
+## Paint for the flat cars, in turn.
+@export var car_colors: Array[Color] = [
 	Color(0.95, 0.75, 0.2), Color(0.3, 0.6, 0.95), Color(0.4, 0.78, 0.38), Color(0.75, 0.45, 0.9),
-]
-const ENGINE_COLOR := Color(0.88, 0.22, 0.2)
+]:
+	set(value):
+		car_colors = value
+		_rebuild()
+@export var engine_color := Color(0.88, 0.22, 0.2):
+	set(value):
+		engine_color = value
+		_rebuild()
+
 const DARK := Color(0.18, 0.18, 0.22)
 const WOOD := Color(0.55, 0.35, 0.2)
 const RAIL := Color(0.62, 0.62, 0.68)
@@ -108,7 +116,7 @@ func _rebuild() -> void:
 	_build_track()
 	_cars.append(_build_engine())
 	for i in car_count:
-		_cars.append(_build_flat_car(CAR_COLORS[i % CAR_COLORS.size()]))
+		_cars.append(_build_flat_car(car_colors[i % maxi(car_colors.size(), 1)] if not car_colors.is_empty() else Color.WHITE))
 	_place_cars()
 
 
@@ -147,7 +155,7 @@ func _build_track() -> void:
 
 func _build_engine() -> AnimatableBody3D:
 	var body := _new_car()
-	var color := _material(ENGINE_COLOR)
+	var color := _material(engine_color)
 	var dark := _material(DARK)
 	_add_box(body, Vector3(2.6, 0.6, 4.4), Vector3(0, 0.9, 0), color)
 	# Boiler at the front (-Z), cab at the back with a roof to stand on.

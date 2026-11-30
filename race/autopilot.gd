@@ -47,7 +47,11 @@ func _physics_process(delta: float) -> void:
 	# Aim at a point ahead on the line, shifted into this racer's lane.
 	var ahead := wrapf(offset + look_ahead + speed * look_ahead_per_speed, 0.0, length)
 	var weave := sin(_time * TAU / weave_period + _weave_phase) * weave_amount
-	var target := _point_in_lane(ahead, clampf(lane + weave, -MAX_LANE, MAX_LANE))
+	var aim_lane := clampf(lane + weave, -MAX_LANE, MAX_LANE)
+	var dodge := dodge_lane(offset)
+	if not is_nan(dodge):
+		aim_lane = dodge
+	var target := _point_in_lane(ahead, aim_lane)
 	var to_target := target - kart.global_position
 	var wanted_heading := atan2(-to_target.x, -to_target.z)
 	var off_course := wrapf(wanted_heading - kart.heading, -PI, PI)
@@ -62,6 +66,31 @@ func _physics_process(delta: float) -> void:
 	kart.autopilot_throttle = clampf(speed_cap / kart.max_speed, 0.0, 1.0)
 
 	_unstick(delta, offset, speed)
+
+
+## The lane to steer into to get round a wall blocking part of the road just ahead (walls
+## register themselves on the racing line; see TrackWall), or NAN when the road ahead is clear.
+func dodge_lane(offset: float) -> float:
+	var walls: Array = line.get_meta(TrackWall.LINE_META, [])
+	if walls.is_empty():
+		return NAN
+	var length := line.curve.get_baked_length()
+	# The next wall coming up (or the one alongside), if it's close enough to steer for.
+	var nearest: Dictionary = {}
+	var nearest_distance := INF
+	for wall: Dictionary in walls:
+		var to_wall := wrapf(wall.at - offset, -length / 2.0, length / 2.0)
+		if to_wall >= -wall.past and to_wall <= wall.approach and to_wall < nearest_distance:
+			nearest = wall
+			nearest_distance = to_wall
+	if not nearest.is_empty():
+		var wall := nearest
+		var free_lane: float = wall.lane
+		if is_zero_approx(free_lane):
+			# A wall in the middle: go round whichever side this racer likes.
+			free_lane = wall.either * (1.0 if lane >= 0.0 else -1.0)
+		return clampf(free_lane, -MAX_LANE, MAX_LANE)
+	return NAN
 
 
 ## How far along `path`'s line `world_point` is, in meters from the start.
@@ -87,4 +116,6 @@ func _unstick(delta: float, offset: float, speed: float) -> void:
 	_stuck_timer += delta
 	if _stuck_timer >= stuck_time:
 		_stuck_timer = 0.0
-		kart.place(_point_in_lane(offset, clampf(lane, -MAX_LANE, MAX_LANE)), _heading_at(offset))
+		var dodge := dodge_lane(offset)
+		var safe_lane := dodge if not is_nan(dodge) else clampf(lane, -MAX_LANE, MAX_LANE)
+		kart.place(_point_in_lane(offset, safe_lane), _heading_at(offset))

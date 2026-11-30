@@ -1,0 +1,389 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://common/greybox.gdshader" id="greybox"]
+[ext_resource type="Shader" path="res://common/checker.gdshader" id="checker"]
+[ext_resource type="Curve3D" path="res://world/crystal_cavern_line.tres" id="line"]
+[ext_resource type="PackedScene" path="res://world/props/boost_pad.tscn" id="boost"]
+[ext_resource type="Script" path="res://race/track_wall.gd" id="track_wall"]
+[ext_resource type="Script" path="res://world/props/crystal_cluster.gd" id="crystals"]
+
+[sub_resource type="Environment" id="Env_cave"]
+background_mode = 1
+background_color = Color(0.05, 0.04, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.6, 0.8, 1)
+ambient_light_energy = 1.0
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.12, 0.1, 0.2, 1)
+fog_density = 0.004
+
+[sub_resource type="ShaderMaterial" id="Mat_checker"]
+render_priority = 0
+shader = ExtResource("checker")
+shader_parameter/square_size = 0.8
+
+[sub_resource type="ShaderMaterial" id="Mat_floor"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.4, 0.37, 0.48, 1)
+shader_parameter/line_color = Color(0.33, 0.3, 0.4, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.04
+
+[sub_resource type="ShaderMaterial" id="Mat_rock"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.34, 0.3, 0.42, 1)
+shader_parameter/line_color = Color(0.27, 0.24, 0.34, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.04
+
+[sub_resource type="ShaderMaterial" id="Mat_road"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.22, 0.2, 0.3, 1)
+shader_parameter/line_color = Color(0.45, 0.85, 1, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.04
+
+[sub_resource type="ShaderMaterial" id="Mat_rail"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.95, 0.75, 0.3, 1)
+shader_parameter/line_color = Color(1, 0.88, 0.5, 1)
+shader_parameter/grid_size = 1.0
+shader_parameter/line_width = 0.04
+
+[sub_resource type="StandardMaterial3D" id="Mat_post"]
+albedo_color = Color(0.45, 0.85, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.45, 0.6, 1)
+
+[node name="CrystalCavernTrack" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_cave")
+
+[node name="CaveLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.877583, 0.229849, -0.420735, 0, 0.877583, 0.479426, 0.479426, -0.420735, 0.770151, 0, 30, 0)
+light_color = Color(0.75, 0.75, 1, 1)
+light_energy = 0.45
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, -0.55, -12)
+use_collision = true
+size = Vector3(184, 1, 264)
+material = SubResource("Mat_floor")
+
+[node name="CaveWalls" type="Node3D" parent="."]
+
+[node name="North" type="CSGBox3D" parent="CaveWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 12, -145)
+use_collision = true
+size = Vector3(188, 26, 2)
+material = SubResource("Mat_rock")
+
+[node name="South" type="CSGBox3D" parent="CaveWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 12, 121)
+use_collision = true
+size = Vector3(188, 26, 2)
+material = SubResource("Mat_rock")
+
+[node name="West" type="CSGBox3D" parent="CaveWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 12, -12)
+use_collision = true
+size = Vector3(2, 26, 264)
+material = SubResource("Mat_rock")
+
+[node name="East" type="CSGBox3D" parent="CaveWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148, 12, -12)
+use_collision = true
+size = Vector3(2, 26, 264)
+material = SubResource("Mat_rock")
+
+[node name="RacingLine" type="Path3D" parent="."]
+curve = ExtResource("line")
+
+[node name="Road" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(-7, -6, -7, 0, 7, 0, 7, -6)
+mode = 2
+path_node = NodePath("../RacingLine")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_road")
+
+[node name="RailLeft" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(-7.8, -1, -7.8, 1, -7, 1, -7, -1)
+mode = 2
+path_node = NodePath("../RacingLine")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_rail")
+
+[node name="RailRight" type="CSGPolygon3D" parent="."]
+use_collision = true
+polygon = PackedVector2Array(7, -1, 7, 1, 7.8, 1, 7.8, -1)
+mode = 2
+path_node = NodePath("../RacingLine")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 1
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("Mat_rail")
+
+[node name="StartFinish" type="Node3D" parent="."]
+
+[node name="Line" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+size = Vector3(14, 0.04, 1.6)
+material = SubResource("Mat_checker")
+
+[node name="PostLeft" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 3.5, 0)
+use_collision = true
+size = Vector3(0.8, 7, 0.8)
+material = SubResource("Mat_post")
+
+[node name="PostRight" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 3.5, 0)
+use_collision = true
+size = Vector3(0.8, 7, 0.8)
+material = SubResource("Mat_post")
+
+[node name="Banner" type="CSGBox3D" parent="StartFinish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, 0)
+size = Vector3(19.2, 1.6, 0.5)
+material = SubResource("Mat_checker")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="Wall35" type="Node3D" parent="Walls" node_paths=PackedStringArray("line")]
+script = ExtResource("track_wall")
+line = NodePath("../../RacingLine")
+at = 35.0
+
+[node name="Wall65" type="Node3D" parent="Walls" node_paths=PackedStringArray("line")]
+script = ExtResource("track_wall")
+line = NodePath("../../RacingLine")
+at = 65.0
+side = 2
+color = Color(1, 0.5, 0.8, 1)
+
+[node name="Wall185" type="Node3D" parent="Walls" node_paths=PackedStringArray("line")]
+script = ExtResource("track_wall")
+line = NodePath("../../RacingLine")
+at = 185.0
+color = Color(0.45, 0.85, 1, 1)
+
+[node name="Wall230" type="Node3D" parent="Walls" node_paths=PackedStringArray("line")]
+script = ExtResource("track_wall")
+line = NodePath("../../RacingLine")
+at = 230.0
+side = 1
+
+[node name="Wall395" type="Node3D" parent="Walls" node_paths=PackedStringArray("line")]
+script = ExtResource("track_wall")
+line = NodePath("../../RacingLine")
+at = 395.0
+side = 2
+color = Color(0.45, 0.85, 1, 1)
+
+[node name="Wall440" type="Node3D" parent="Walls" node_paths=PackedStringArray("line")]
+script = ExtResource("track_wall")
+line = NodePath("../../RacingLine")
+at = 440.0
+side = 1
+color = Color(1, 0.5, 0.8, 1)
+
+[node name="TunnelRock" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 7, 30)
+use_collision = true
+size = Vector3(34, 14, 24)
+material = SubResource("Mat_rock")
+
+[node name="Hole" type="CSGBox3D" parent="TunnelRock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+operation = 2
+size = Vector3(28, 8.2, 26)
+material = SubResource("Mat_rock")
+
+[node name="TunnelLight" type="OmniLight3D" parent="TunnelRock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+light_color = Color(0.5, 0.85, 1, 1)
+omni_range = 18.0
+light_energy = 1.5
+
+[node name="BoostPads" type="Node3D" parent="."]
+
+[node name="BackStraight" parent="BoostPads" instance=ExtResource("boost")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 109.5, 0, -62)
+
+[node name="HomeStraight" parent="BoostPads" instance=ExtResource("boost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 52)
+
+[node name="Crystals" type="Node3D" parent="."]
+
+[node name="C1" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -30)
+script = ExtResource("crystals")
+count = 5
+height = 6.0
+spread = 2.0
+light_range = 26.0
+
+[node name="C2" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -60)
+script = ExtResource("crystals")
+color = Color(1, 0.55, 0.8, 1)
+height = 5.0
+light_range = 24.0
+seed_value = 2
+
+[node name="C3" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -130)
+script = ExtResource("crystals")
+color = Color(0.8, 0.5, 1, 1)
+count = 5
+height = 6.0
+spread = 2.0
+light_range = 26.0
+seed_value = 3
+
+[node name="C4" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, -85)
+script = ExtResource("crystals")
+color = Color(0.55, 1, 0.6, 1)
+height = 5.0
+light_range = 24.0
+seed_value = 4
+
+[node name="C5" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, -0.1, -70)
+script = ExtResource("crystals")
+count = 5
+height = 6.0
+spread = 2.0
+light_range = 26.0
+seed_value = 5
+
+[node name="C6" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, -30)
+script = ExtResource("crystals")
+color = Color(1, 0.8, 0.35, 1)
+height = 5.0
+light_range = 24.0
+seed_value = 6
+
+[node name="C7" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0, 40)
+script = ExtResource("crystals")
+color = Color(1, 0.55, 0.8, 1)
+count = 5
+height = 6.0
+spread = 2.0
+light_range = 26.0
+seed_value = 7
+
+[node name="C8" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 0, 60)
+script = ExtResource("crystals")
+color = Color(0.8, 0.5, 1, 1)
+height = 5.0
+light_range = 24.0
+seed_value = 8
+
+[node name="C9" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 108)
+script = ExtResource("crystals")
+color = Color(0.55, 1, 0.6, 1)
+count = 5
+height = 6.0
+spread = 2.0
+light_range = 26.0
+seed_value = 9
+
+[node name="C10" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 50)
+script = ExtResource("crystals")
+height = 5.0
+light_range = 24.0
+seed_value = 10
+
+[node name="C11" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 25)
+script = ExtResource("crystals")
+color = Color(1, 0.8, 0.35, 1)
+count = 5
+height = 6.0
+spread = 2.0
+light_range = 26.0
+seed_value = 11
+
+[node name="Stalagmites" type="Node3D" parent="."]
+
+[node name="S1" type="CSGCylinder3D" parent="Stalagmites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 5, -60)
+use_collision = true
+radius = 4.0
+height = 10.0
+sides = 8
+cone = true
+material = SubResource("Mat_rock")
+
+[node name="S2" type="CSGCylinder3D" parent="Stalagmites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 6, 30)
+use_collision = true
+radius = 5.0
+height = 12.0
+sides = 8
+cone = true
+material = SubResource("Mat_rock")
+
+[node name="S3" type="CSGCylinder3D" parent="Stalagmites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 4, -120)
+use_collision = true
+radius = 3.0
+height = 8.0
+sides = 8
+cone = true
+material = SubResource("Mat_rock")
+
+[node name="S4" type="CSGCylinder3D" parent="Stalagmites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 4.5, 90)
+use_collision = true
+radius = 3.5
+height = 9.0
+sides = 8
+cone = true
+material = SubResource("Mat_rock")
+
+[node name="S5" type="CSGCylinder3D" parent="Stalagmites"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 4, 100)
+use_collision = true
+radius = 3.0
+height = 8.0
+sides = 8
+cone = true
+material = SubResource("Mat_rock")

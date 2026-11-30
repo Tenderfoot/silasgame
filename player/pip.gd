@@ -63,6 +63,18 @@ func start_driving_at(at: Vector3, yaw: float) -> void:
 	_update_camera(0.0)
 
 
+## Put Pip on foot at `at` (ground level), facing `yaw`, with his kart stowed. Used when
+## stepping out of the elevator.
+func start_walking_at(at: Vector3, yaw: float) -> void:
+	player.global_position = at
+	player.velocity = Vector3.ZERO
+	player.get_node("Model").rotation.y = yaw
+	player.get_node("CameraRig").look_along(yaw)
+	player.reset_physics_interpolation()
+	_blend_progress = 1.0
+	_update_camera(0.0)
+
+
 func _try_enter_kart() -> void:
 	if player.is_respawning():
 		return

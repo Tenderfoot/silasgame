@@ -143,9 +143,24 @@ Each milestone ends with something playable. Everything uses the greybox look (p
 
 **Done when:** Silas can get into the game world, pop the blocks, and win the Pixel Circuit.
 
+### Milestone 5e: Crystal Caves (the finale)
+- [x] An elevator in the middle of the hub (replacing the monument). It opens once all four gates are open and all four races are won; four cups above the door light up gold as the races are won
+- [x] It takes Pip (on foot or driving) down to the Crystal Caves, an underground zone with glowing crystals, and back up
+- [x] Bouncy mushrooms up to a ledge with a rainbow ball
+- [x] A glowing river: stepping stones, a raft, and a bridge for the kart (falling in fades you back)
+- [x] A lift to a high ledge, then a gliding platform across to a crystal pillar with a rainbow ball
+- [x] A mine train round a loop and through a tunnel full of balls
+- [x] Crystal Cavern race, the finale: crystal walls block half (or the middle) of the road, so racers weave round them
+- [x] Credits after the race ("Made by Silas", with Pip and the racers driving past): the first time Pip finishes, and again whenever he wins. A fifth trophy sits on top of the hub elevator
+- [x] Cave song (Grant's `CaveSong`); the credits use the menu theme for now
+- [ ] Playtest with Silas and tune
+
+**Done when:** Silas wins all four races, rides the elevator down, and wins the finale.
+
 ### Milestone 6: Feel
 - [ ] Particles (dust, drift sparks, boost flames, collectible sparkles)
-- [ ] Sound effects and music
+- [x] Sound effects (the starred list) and music (one song per zone, by Grant)
+- [ ] The other sound effects (footsteps, hop in and out, tyre squeal, wall bonks, lap chimes, level props, menu clicks, ambience)
 
 **Done when:** the game sounds and feels lively. The look stays as it is (Grant dropped the art pass).
 
