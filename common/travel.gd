@@ -40,6 +40,18 @@ func take_arrival() -> Dictionary:
 	return arrival
 
 
+## Go to another scene (the elevator between the hub and the Crystal Caves). The new scene reads
+## `arrival` from `take_arrival()`.
+func go_to(scene: String, arrival: Dictionary) -> void:
+	_go(scene, arrival)
+
+
+## After a race, show the credits first. The credits scene calls `finish_race()` when it ends,
+## which still takes Pip back to where the race started.
+func play_credits(credits_scene: String) -> void:
+	_go(credits_scene, {})
+
+
 func is_travelling() -> bool:
 	return _travelling
 

@@ -43,18 +43,21 @@ Scenes (`.tscn`) and their scripts (`.gd`) live together in feature folders. Bin
 
 ## Test scenes
 
-- `world/overworld.tscn` (main scene, F5): the main menu, then the hub and all four zones, with balls to collect
+- `world/overworld.tscn` (main scene, F5): the main menu, then the hub and all four zones, with balls to collect (the Crystal Caves are their own scene, down the hub elevator)
 - `world/dino_loop_race.tscn` (open it, then F6): the Dino Loop race on its own (in the game, drive through the chequered arch at the end of the Dino Valley road)
 - `world/cloud_circuit_race.tscn` (open it, then F6): the Cloud Circuit race (in the game, through the arch on the Sky Islands meadow)
 - `world/toy_track_race.tscn` (open it, then F6): the Toy Track race (in the game, through the arch at the far end of the Toy Room)
 - `world/pixel_circuit_race.tscn` (open it, then F6): the Pixel Circuit race (in the game, through the arch at the far end of Pixel Land)
+- `world/crystal_caves.tscn` (open it, then F6): the Crystal Caves on their own (in the game, take the elevator in the middle of the hub once all four races are won)
+- `world/crystal_cavern_race.tscn` (open it, then F6): the Crystal Cavern finale race, followed by the credits (in the game, through the arch at the far end of the Crystal Caves)
+- `ui/credits.tscn` (open it, then F6): the credits on their own
 - `world/playground.tscn` (open it, then F6): walk, summon the kart, and drive between the jump course and the kart track
 - `world/test_level.tscn` (open it, then F6): Pip on foot only
 - `world/kart_test.tscn` (open it, then F6): the kart only, on its test track
 
 ## Scripted playtests
 
-Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). `sky_test` checks the Sky Islands (the rainbow road climb, bouncy clouds, a balloon hop, the castle tower, falling off). `toy_test` checks the Toy Room (the slinky and bed bounces, the shelf, book stairs and blocks, riding the train, the kart ramp). `pixel_test` checks Pixel Land (bump blocks, the pyramid, the ferry and pool, the lift, the controller's button stairs). `menu_test` checks the pause menu (the world and race countdown freeze, the music, carrying on without a stray jump, the home button). `music_test` checks that each zone and race plays the right song. `sfx_test` checks that the sound effects fire at the right moments. `race_test` drives whole races with Pip on autopilot at different speeds; run it with `--fixed-fps 60` and it finishes in about 30 seconds. Set `RACE_SCENE=res://world/cloud_circuit_race.tscn` (or `toy_track_race.tscn`, `pixel_circuit_race.tscn`) to test another track. Run one headless from the project folder:
+Each scene in `tests/` loads a level, presses buttons for you, and prints measurements (jump heights, speeds, drift slide, resets). `sky_test` checks the Sky Islands (the rainbow road climb, bouncy clouds, a balloon hop, the castle tower, falling off). `toy_test` checks the Toy Room (the slinky and bed bounces, the shelf, book stairs and blocks, riding the train, the kart ramp). `pixel_test` checks Pixel Land (bump blocks, the pyramid, the ferry and pool, the lift, the controller's button stairs). `cave_test` checks the hub elevator (shut until every race is won, then walk or drive in), the Crystal Caves (mushroom bounces, stepping stones, the river, the raft, the lift and glider, the mine train, the arch, the way back up) and the credits. `menu_test` checks the pause menu (the world and race countdown freeze, the music, carrying on without a stray jump, the home button). `music_test` checks that each zone and race plays the right song. `sfx_test` checks that the sound effects fire at the right moments. `race_test` drives whole races with Pip on autopilot at different speeds; run it with `--fixed-fps 60` and it finishes in about 30 seconds. Set `RACE_SCENE=res://world/cloud_circuit_race.tscn` (or `toy_track_race.tscn`, `pixel_circuit_race.tscn`, `crystal_cavern_race.tscn`) to test another track. Run one headless from the project folder:
 
 ```bash
 godot --headless --path . res://tests/kart_drive_test.tscn

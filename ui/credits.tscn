@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/credits.gd" id="credits"]
+[ext_resource type="AudioStream" path="res://assets/music/MenuTheme.wav" id="song"]
+[ext_resource type="Shader" path="res://common/greybox.gdshader" id="greybox"]
+[ext_resource type="Script" path="res://race/ai_racer.gd" id="ai"]
+[ext_resource type="PackedScene" path="res://race/racers/bramble.tscn" id="bramble"]
+[ext_resource type="PackedScene" path="res://race/racers/zip.tscn" id="zip"]
+[ext_resource type="PackedScene" path="res://race/racers/hopper.tscn" id="hopper"]
+[ext_resource type="Script" path="res://world/props/crystal_cluster.gd" id="crystals"]
+
+[sub_resource type="Environment" id="Env_cave"]
+background_mode = 1
+background_color = Color(0.05, 0.04, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.6, 0.8, 1)
+ambient_light_energy = 1.0
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.12, 0.1, 0.2, 1)
+fog_density = 0.01
+
+[sub_resource type="ShaderMaterial" id="Mat_floor"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.4, 0.37, 0.48, 1)
+shader_parameter/line_color = Color(0.33, 0.3, 0.4, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.04
+
+[sub_resource type="ShaderMaterial" id="Mat_rock"]
+render_priority = 0
+shader = ExtResource("greybox")
+shader_parameter/base_color = Color(0.34, 0.3, 0.42, 1)
+shader_parameter/line_color = Color(0.27, 0.24, 0.34, 1)
+shader_parameter/grid_size = 2.0
+shader_parameter/line_width = 0.04
+
+[sub_resource type="Curve3D" id="Curve_parade"]
+bake_interval = 0.5
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -80, 0, 0, 0, 0, 0, 0, 0, 0, 520, 0, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="LabelSettings" id="Title_settings"]
+font_size = 110
+font_color = Color(1, 0.86, 0.3, 1)
+outline_size = 22
+outline_color = Color(0.1, 0.12, 0.2, 1)
+
+[node name="Credits" type="Node3D"]
+script = ExtResource("credits")
+music = ExtResource("song")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_cave")
+
+[node name="CaveLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.877583, 0.229849, -0.420735, 0, 0.877583, 0.479426, 0.479426, -0.420735, 0.770151, 0, 30, 0)
+light_color = Color(0.75, 0.75, 1, 1)
+light_energy = 0.6
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, -0.5, 0)
+use_collision = true
+size = Vector3(640, 1, 60)
+material = SubResource("Mat_floor")
+
+[node name="BackWall" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, 8, -22)
+use_collision = true
+size = Vector3(640, 18, 2)
+material = SubResource("Mat_rock")
+
+[node name="ParadeLine" type="Path3D" parent="."]
+curve = SubResource("Curve_parade")
+
+[node name="Parade" type="Node3D" parent="."]
+
+[node name="Pip" type="Node3D" parent="Parade"]
+script = ExtResource("ai")
+racer_name = "Pip"
+kart_color = Color(0.82, 0.45, 0.22, 1)
+base_speed = 8.0
+
+[node name="Bramble" type="Node3D" parent="Parade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
+script = ExtResource("ai")
+racer_name = "Bramble"
+driver_scene = ExtResource("bramble")
+kart_color = Color(0.38, 0.6, 0.3, 1)
+base_speed = 8.0
+lane = -1.0
+
+[node name="Zip" type="Node3D" parent="Parade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+script = ExtResource("ai")
+racer_name = "Zip"
+driver_scene = ExtResource("zip")
+kart_color = Color(0.75, 0.3, 0.85, 1)
+base_speed = 8.0
+lane = 1.0
+
+[node name="Hopper" type="Node3D" parent="Parade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 0)
+script = ExtResource("ai")
+racer_name = "Hopper"
+driver_scene = ExtResource("hopper")
+kart_color = Color(0.25, 0.55, 0.95, 1)
+base_speed = 8.0
+
+[node name="Crystals" type="Node3D" parent="."]
+
+[node name="C1" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -12)
+script = ExtResource("crystals")
+count = 5
+height = 6.0
+spread = 2.0
+light_range = 22.0
+
+[node name="C2" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -14)
+script = ExtResource("crystals")
+color = Color(1, 0.55, 0.8, 1)
+height = 5.0
+light_range = 22.0
+seed_value = 2
+
+[node name="C3" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, -11)
+script = ExtResource("crystals")
+color = Color(0.8, 0.5, 1, 1)
+count = 5
+height = 7.0
+spread = 2.0
+light_range = 22.0
+seed_value = 3
+
+[node name="C4" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, -14)
+script = ExtResource("crystals")
+color = Color(0.55, 1, 0.6, 1)
+height = 5.0
+light_range = 22.0
+seed_value = 4
+
+[node name="C5" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 0, -12)
+script = ExtResource("crystals")
+color = Color(1, 0.8, 0.35, 1)
+count = 5
+height = 6.0
+spread = 2.0
+light_range = 22.0
+seed_value = 5
+
+[node name="C6" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132, 0, -14)
+script = ExtResource("crystals")
+height = 5.0
+light_range = 22.0
+seed_value = 6
+
+[node name="C7" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 162, 0, -12)
+script = ExtResource("crystals")
+color = Color(1, 0.55, 0.8, 1)
+count = 5
+height = 7.0
+spread = 2.0
+light_range = 22.0
+seed_value = 7
+
+[node name="C8" type="Node3D" parent="Crystals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, -14)
+script = ExtResource("crystals")
+color = Color(0.8, 0.5, 1, 1)
+height = 5.0
+light_range = 22.0
+seed_value = 8
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 15)
+current = true
+fov = 60.0
+
+[node name="Text" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="Text"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 220.0
+grow_horizontal = 2
+text = "Made by Silas"
+label_settings = SubResource("Title_settings")
+horizontal_alignment = 1
+vertical_alignment = 1

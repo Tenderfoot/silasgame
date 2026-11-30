@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://world/props/ball_gate.tscn" id="gate"]
 [ext_resource type="PackedScene" path="res://world/props/tree.tscn" id="tree"]
 [ext_resource type="PackedScene" path="res://world/props/trophy_stand.tscn" id="trophy_stand"]
+[ext_resource type="Script" path="res://world/props/elevator.gd" id="elevator"]
 
 [sub_resource type="ShaderMaterial" id="Mat_grass"]
 render_priority = 0
@@ -55,14 +56,6 @@ shader_parameter/line_color = Color(0.78, 0.68, 0.2, 1)
 shader_parameter/grid_size = 1.0
 shader_parameter/line_width = 0.03
 
-[sub_resource type="ShaderMaterial" id="Mat_monument"]
-render_priority = 0
-shader = ExtResource("greybox")
-shader_parameter/base_color = Color(0.92, 0.92, 0.95, 1)
-shader_parameter/line_color = Color(0.8, 0.8, 0.85, 1)
-shader_parameter/grid_size = 1.0
-shader_parameter/line_width = 0.03
-
 [node name="Hub" type="Node3D"]
 
 [node name="Ground" type="CSGBox3D" parent="."]
@@ -98,31 +91,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.01, 0)
 size = Vector3(26, 0.04, 6)
 material = SubResource("Mat_path")
 
-[node name="Monument" type="Node3D" parent="."]
-
-[node name="Base" type="CSGCylinder3D" parent="Monument"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-use_collision = true
-radius = 2.5
-height = 1
-sides = 16
-material = SubResource("Mat_monument")
-
-[node name="Pillar" type="CSGCylinder3D" parent="Monument"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
-use_collision = true
-radius = 0.6
-height = 5
-sides = 16
-material = SubResource("Mat_monument")
-
-[node name="Globe" type="CSGSphere3D" parent="Monument"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2, 0)
-use_collision = true
-radius = 1.5
-radial_segments = 16
-rings = 8
-material = SubResource("Mat_monument")
+[node name="Elevator" type="Node3D" parent="."]
+script = ExtResource("elevator")
+destination = "res://world/crystal_caves.tscn"
+required_trophies = PackedStringArray("dino_loop", "cloud_circuit", "toy_track", "pixel_circuit")
+gates = Array[NodePath]([NodePath("../Gates/ToDinoValley"), NodePath("../Gates/ToSkyIslands"), NodePath("../Gates/ToToyRoom"), NodePath("../Gates/ToPixelLand")])
+roof_trophy = "crystal_cavern"
 
 [node name="Walls" type="Node3D" parent="."]
 

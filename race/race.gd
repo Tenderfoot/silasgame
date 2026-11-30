@@ -50,6 +50,11 @@ enum State { COUNTDOWN, RACING, FINISHED }
 @export var results_min_time := 2.0
 @export var results_max_time := 20.0
 
+@export_group("Finale")
+## A credits scene to show after the results (the finale race). It plays the first time Pip
+## finishes, and again whenever he wins.
+@export_file("*.tscn") var credits_scene := ""
+
 
 class Racer:
 	var name := ""
@@ -80,6 +85,7 @@ var _pip_speed := 0.0
 var _results_open := false
 var _results_timer := 0.0
 var _closing := false
+var _show_credits := false
 
 
 func _ready() -> void:
@@ -233,6 +239,8 @@ func _finish() -> void:
 	add_child(cruise)
 	kart.autopilot = true
 
+	var first_finish := not GameState.is_collected("race:%s:finish" % race_id)
+	_show_credits = not credits_scene.is_empty() and (first_finish or place == 1)
 	var rewards := _give_rewards(place)
 	_hud.show_finish(place)
 	await get_tree().create_timer(1.5, false, true).timeout
@@ -272,4 +280,7 @@ func _close_results() -> void:
 	_closing = true
 	_results_open = false
 	results_closed.emit()
-	Travel.finish_race()
+	if _show_credits:
+		Travel.play_credits(credits_scene)
+	else:
+		Travel.finish_race()

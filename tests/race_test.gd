@@ -175,15 +175,22 @@ func _run() -> void:
 		"cloud_circuit": ["Hub/CloudCircuitTrophy", "SkyIslands/RaceArch"],
 		"toy_track": ["Hub/ToyTrackTrophy", "ToyRoom/RaceArch"],
 		"pixel_circuit": ["Hub/PixelCircuitTrophy", "PixelLand/RaceArch"],
+		"crystal_cavern": ["Hub/Elevator", "RaceArch", "res://world/crystal_caves.tscn"],
 	}
 	var stand_path: String = places[race_id][0]
 	var arch_path: String = places[race_id][1]
+	var world_scene: String = places[race_id][2] if places[race_id].size() > 2 else "res://world/overworld.tscn"
 	var world := load_scene("res://world/overworld.tscn")
 	await frames(5)
+	var stand: Node = world.get_node(stand_path)
+	if stand is Elevator:
+		stand = stand.find_children("*", "TrophyStand", true, false)[0]
+	print("hub trophy stand shows the cup=%s" % (stand as TrophyStand).has_trophy())
+	world = load_scene(world_scene)
+	await frames(5)
 	var pip: Pip = world.get_node("Pip")
-	var stand: TrophyStand = world.get_node(stand_path)
 	var arch: RaceArch = world.get_node(arch_path)
-	print("hub trophy stand shows the cup=%s, arch trophy visible=%s" % [stand.has_trophy(), arch.get_node("Trophy").visible])
+	print("arch trophy visible=%s" % arch.get_node("Trophy").visible)
 	Travel.last_trip = {}
 	pip.start_driving_at(arch.global_transform * Vector3(0, 0, 10), arch.global_rotation.y)
 	await frames(10)
@@ -195,7 +202,7 @@ func _run() -> void:
 	Travel.finish_race()
 	print("  the way back: %s" % Travel.last_trip)
 	Travel._arrival = Travel.last_trip.get("arrival", {})
-	world = load_scene("res://world/overworld.tscn")
+	world = load_scene(world_scene)
 	await frames(5)
 	pip = world.get_node("Pip")
 	print("arrived back: mode=%s at %s facing %.2f" % [Pip.Mode.keys()[pip.mode], pip.kart.global_position, pip.kart.heading])
