@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://player/pip.tscn" id="pip"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
 [ext_resource type="Shader" path="res://common/greybox.gdshader" id="greybox"]
+[ext_resource type="Shader" path="res://common/water.gdshader" id="water"]
 [ext_resource type="PackedScene" path="res://collectibles/ball.tscn" id="ball"]
 [ext_resource type="Script" path="res://collectibles/ball_group.gd" id="ball_group"]
 [ext_resource type="Script" path="res://world/props/elevator.gd" id="elevator"]
@@ -70,11 +71,15 @@ shader_parameter/line_color = Color(0.48, 0.3, 0.15, 1)
 shader_parameter/grid_size = 1.0
 shader_parameter/line_width = 0.05
 
-[sub_resource type="StandardMaterial3D" id="Mat_water"]
-albedo_color = Color(0.2, 0.75, 0.95, 1)
-emission_enabled = true
-emission = Color(0.1, 0.45, 0.6, 1)
-roughness = 0.1
+[sub_resource type="ShaderMaterial" id="Mat_water"]
+render_priority = 0
+shader = ExtResource("water")
+
+[sub_resource type="PlaneMesh" id="Mesh_river"]
+material = SubResource("Mat_water")
+size = Vector2(144, 14)
+subdivide_width = 143
+subdivide_depth = 13
 
 [sub_resource type="BoxShape3D" id="Shape_river"]
 size = Vector3(144, 2, 14)
@@ -415,10 +420,10 @@ material = SubResource("Mat_ledge")
 
 [node name="River" type="Node3D" parent="."]
 
-[node name="Water" type="CSGBox3D" parent="River"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, -45)
-size = Vector3(144, 0.2, 14)
-material = SubResource("Mat_water")
+[node name="Water" type="MeshInstance3D" parent="River"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85, -45)
+cast_shadow = 0
+mesh = SubResource("Mesh_river")
 
 [node name="FallZone" type="Area3D" parent="River"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3, -45)
