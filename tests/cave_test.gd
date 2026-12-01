@@ -202,6 +202,8 @@ func _run() -> void:
 
 	# 5. The river: stepping stones across, and falling in fades Pip back.
 	await put_player(Vector3(-23, 0.05, -35), 0.0)
+	await seconds(0.5)
+	await shot("5_river")
 	start_balls = balls()
 	var stones := [Vector3(-24, 0.4, -40.5), Vector3(-26.5, 0.4, -45), Vector3(-24, 0.4, -49.5), Vector3(-24, 0, -55)]
 	var heights: Array[String] = []
@@ -232,7 +234,9 @@ func _run() -> void:
 		await get_tree().physics_frame
 	await put_player(raft.global_position + Vector3(0, 0.1, 0), 0.0)
 	var raft_start := player.global_position.z
-	await seconds(3.4)
+	await seconds(1.7)
+	await shot("6_raft")
+	await seconds(1.7)
 	print("raft: carried from z=%.1f to z=%.1f (north bank < -52 for the raft edge), safe spot z=%.1f" % [raft_start, player.global_position.z, player.get_safe_position().z])
 
 	# 7. Lift up to the high ledge, glider across to the crystal pillar and its rainbow.
